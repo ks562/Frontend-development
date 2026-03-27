@@ -1,0 +1,6 @@
+module.exports = {
+  config: 'sequelize.json',
+  'migrations-path': 'dist/db/migrations',
+  'seeders-path': 'dist/db/seeders',
+  'models-path': 'dist/db',
+};

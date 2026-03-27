@@ -1,0 +1,11 @@
+{
+  "type": "shortcut",
+  "token": "2mksCMV9XKYgXOmyfFaN1Zqw",
+  "action_ts": "1661197249.806990",
+  "team": { "id": "T4QSPCKDW", "domain": "elililly-sandbox" },
+  "user": { "id": "U03EM9L7PFX", "username": "gu_xiang", "team_id": "T4QSPCKDW" },
+  "is_enterprise_install": false,
+  "enterprise": null,
+  "callback_id": "global_create_ritm",
+  "trigger_id": "3998386446800.160907427472.f795bbb22aa3b4ade69e3baa10aec736"
+}

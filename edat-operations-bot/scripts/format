@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "---> Backend"
+pushd backend > /dev/null
+npm run format
+popd > /dev/null
+
+echo "---> Frontend"
+pushd frontend > /dev/null
+npm run format
+popd > /dev/null

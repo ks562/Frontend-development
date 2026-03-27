@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+session="edat-operations-bot"
+
+if ! tmux has-session -t "=${session}" 2> /dev/null; then
+  tmux new-session -d -s "${session}"
+
+  tmux set-option -t "${session}" mouse on
+  tmux set-option -t "${session}" status-left-length 25
+
+  tmux rename-window -t "=${session}:0" shell
+  tmux new-window -t "=${session}" -n backend -c backend
+  # Update -c to frontend when directory is renamed
+  tmux new-window -t "=${session}" -n frontend -c frontend
+  tmux new-window -t "=${session}" -n db
+  tmux new-window -t "=${session}" -n redis
+
+  tmux send-keys -t "=${session}:=db" './scripts/postgres.sh' Enter
+  tmux send-keys -t "=${session}:=redis" './scripts/redis.sh' Enter
+  tmux send-keys -t "=${session}:=backend" 'npm run dev' Enter
+  tmux send-keys -t "=${session}:=frontend" 'npm start' Enter
+fi
+
+tmux attach-session -t "=${session}:backend"
+

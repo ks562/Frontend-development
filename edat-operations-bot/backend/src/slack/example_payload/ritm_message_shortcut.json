@@ -1,0 +1,34 @@
+{
+  "type": "message_action",
+  "token": "2mksCMV9XKYgXOmyfFaN1Zqw",
+  "action_ts": "1661197396.083796",
+  "team": { "id": "T4QSPCKDW", "domain": "elililly-sandbox" },
+  "user": {
+    "id": "U03EM9L7PFX",
+    "username": "gu_xiang",
+    "team_id": "T4QSPCKDW",
+    "name": "gu_xiang"
+  },
+  "channel": { "id": "C4QSPD2EL", "name": "general" },
+  "is_enterprise_install": false,
+  "enterprise": null,
+  "callback_id": "message_create_ritm",
+  "trigger_id": "3998397839264.160907427472.1dd0925c96d493ad80caade4a00854f7",
+  "response_url": "https://hooks.slack.com/app/T4QSPCKDW/3960133768679/j1fexvy8sSrPbzciON3BGTpb",
+  "message_ts": "1660349774.531469",
+  "message": {
+    "type": "message",
+    "subtype": "bot_message",
+    "text": "<https://lillyqa.service-now.com/nav_to.do?uri=%2Fincident.do%3Fsysparm_query%3Dnumber%253DINC10066445|INC10066445> was created",
+    "ts": "1660349774.531469",
+    "bot_id": "B03EHDW3AGN",
+    "app_id": "A03E9DS2WA3",
+    "thread_ts": "1660349774.531469",
+    "reply_count": 2,
+    "reply_users_count": 1,
+    "latest_reply": "1660592332.997839",
+    "reply_users": ["U03EQ3632DR"],
+    "is_locked": false,
+    "subscribed": false
+  }
+}

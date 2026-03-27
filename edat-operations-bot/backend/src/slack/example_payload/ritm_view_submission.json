@@ -1,0 +1,273 @@
+{
+  "type": "view_submission",
+  "team": { "id": "T4QSPCKDW", "domain": "elililly-sandbox" },
+  "user": {
+    "id": "U03EM9L7PFX",
+    "username": "gu_xiang",
+    "name": "gu_xiang",
+    "team_id": "T4QSPCKDW"
+  },
+  "api_app_id": "A03E9DS2WA3",
+  "token": "2mksCMV9XKYgXOmyfFaN1Zqw",
+  "trigger_id": "4002506130880.160907427472.f48b74f65ff8e379af58be1ecb4b9ce0",
+  "view": {
+    "id": "V03UV7QF0DS",
+    "team_id": "T4QSPCKDW",
+    "type": "modal",
+    "blocks": [
+      {
+        "type": "input",
+        "block_id": "platform_tool",
+        "label": { "type": "plain_text", "text": "Specify the platform or tool", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "static_select",
+          "action_id": "platform_tool_selection",
+          "placeholder": {
+            "type": "plain_text",
+            "text": "Select a playform or tool",
+            "emoji": true
+          },
+          "initial_option": {
+            "text": { "type": "plain_text", "text": "--None--", "emoji": true },
+            "value": "--None--"
+          },
+          "options": [
+            {
+              "text": { "type": "plain_text", "text": "--None--", "emoji": true },
+              "value": "--None--"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Appium", "emoji": true },
+              "value": "Appium"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Artifactory", "emoji": true },
+              "value": "Artifactory"
+            },
+            {
+              "text": { "type": "plain_text", "text": "AWS Tools", "emoji": true },
+              "value": "AWS Tools"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Confluence", "emoji": true },
+              "value": "Confluence"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Contentful", "emoji": true },
+              "value": "Contentful"
+            },
+            {
+              "text": { "type": "plain_text", "text": "EverBridge", "emoji": true },
+              "value": "EverBridge"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Force.com", "emoji": true },
+              "value": "Force.com"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Github", "emoji": true },
+              "value": "Github"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Heroku", "emoji": true },
+              "value": "Heroku"
+            },
+            {
+              "text": { "type": "plain_text", "text": "HPE ALM", "emoji": true },
+              "value": "HPE ALM"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Jenkins/CloudBees", "emoji": true },
+              "value": "Jenkins/CloudBees"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Jira Software", "emoji": true },
+              "value": "Jira Software"
+            },
+            {
+              "text": { "type": "plain_text", "text": "LucidChart", "emoji": true },
+              "value": "LucidChart"
+            },
+            {
+              "text": { "type": "plain_text", "text": "ProChain", "emoji": true },
+              "value": "ProChain"
+            },
+            {
+              "text": { "type": "plain_text", "text": "RoadMunk", "emoji": true },
+              "value": "RoadMunk"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Sauce Labs", "emoji": true },
+              "value": "Sauce Labs"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Selenium", "emoji": true },
+              "value": "Selenium"
+            },
+            { "text": { "type": "plain_text", "text": "Slack", "emoji": true }, "value": "Slack" },
+            { "text": { "type": "plain_text", "text": "Synk", "emoji": true }, "value": "Synk" },
+            { "text": { "type": "plain_text", "text": "Other", "emoji": true }, "value": "Other" }
+          ]
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "request_type",
+        "label": { "type": "plain_text", "text": "Specify the Request Type", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "static_select",
+          "action_id": "request_type_selection",
+          "placeholder": { "type": "plain_text", "text": "Select a request type", "emoji": true },
+          "initial_option": {
+            "text": { "type": "plain_text", "text": "--None--", "emoji": true },
+            "value": "--None--"
+          },
+          "options": [
+            {
+              "text": { "type": "plain_text", "text": "--None--", "emoji": true },
+              "value": "--None--"
+            },
+            { "text": { "type": "plain_text", "text": "Audit", "emoji": true }, "value": "Audit" },
+            {
+              "text": { "type": "plain_text", "text": "Exception", "emoji": true },
+              "value": "Exception"
+            },
+            {
+              "text": { "type": "plain_text", "text": "General Consultancy", "emoji": true },
+              "value": "General Consultancy"
+            },
+            {
+              "text": { "type": "plain_text", "text": "How to", "emoji": true },
+              "value": "How to"
+            },
+            {
+              "text": { "type": "plain_text", "text": "Information Required", "emoji": true },
+              "value": "Information Required"
+            },
+            {
+              "text": { "type": "plain_text", "text": "New Project", "emoji": true },
+              "value": "New Project"
+            },
+            {
+              "text": { "type": "plain_text", "text": "New Accelerator Request", "emoji": true },
+              "value": "New Accelerator Request"
+            },
+            { "text": { "type": "plain_text", "text": "Other", "emoji": true }, "value": "Other" }
+          ]
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "short_description",
+        "label": { "type": "plain_text", "text": "Short Description", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "plain_text_input",
+          "action_id": "short_description",
+          "initial_value": "test the close view in slash command",
+          "dispatch_action_config": { "trigger_actions_on": ["on_enter_pressed"] }
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "location",
+        "label": {
+          "type": "plain_text",
+          "text": "Delivery location based on current records",
+          "emoji": true
+        },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "plain_text_input",
+          "action_id": "location",
+          "initial_value": "HOM WORKS AT HOME",
+          "dispatch_action_config": { "trigger_actions_on": ["on_enter_pressed"] }
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "conversations",
+        "label": {
+          "type": "plain_text",
+          "text": "Select a chat or channel where you send the ticket link",
+          "emoji": true
+        },
+        "optional": true,
+        "dispatch_action": false,
+        "element": {
+          "type": "conversations_select",
+          "action_id": "conversation_selection",
+          "default_to_current_conversation": true,
+          "response_url_enabled": true,
+          "placeholder": { "type": "plain_text", "text": "Select a conversation", "emoji": true },
+          "initial_conversation": "U03EM9L7PFX"
+        }
+      }
+    ],
+    "private_metadata": "",
+    "callback_id": "ritm_modal",
+    "state": {
+      "values": {
+        "platform_tool": {
+          "platform_tool_selection": {
+            "type": "static_select",
+            "selected_option": {
+              "text": { "type": "plain_text", "text": "Slack", "emoji": true },
+              "value": "Slack"
+            }
+          }
+        },
+        "request_type": {
+          "request_type_selection": {
+            "type": "static_select",
+            "selected_option": {
+              "text": { "type": "plain_text", "text": "Other", "emoji": true },
+              "value": "Other"
+            }
+          }
+        },
+        "short_description": {
+          "short_description": {
+            "type": "plain_text_input",
+            "value": "test the close view in slash command"
+          }
+        },
+        "location": { "location": { "type": "plain_text_input", "value": "HOM WORKS AT HOME" } },
+        "conversations": {
+          "conversation_selection": {
+            "type": "conversations_select",
+            "selected_conversation": "U03EM9L7PFX"
+          }
+        }
+      }
+    },
+    "hash": "1661263486.6FrJUBvk",
+    "title": { "type": "plain_text", "text": "Create a Requested Item", "emoji": true },
+    "clear_on_close": false,
+    "notify_on_close": false,
+    "close": null,
+    "submit": { "type": "plain_text", "text": "Submit", "emoji": true },
+    "previous_view_id": null,
+    "root_view_id": "V03UV7QF0DS",
+    "app_id": "A03E9DS2WA3",
+    "external_id": "",
+    "app_installed_team_id": "T4QSPCKDW",
+    "bot_id": "B03F2MTV509"
+  },
+  "response_urls": [
+    {
+      "block_id": "conversations",
+      "action_id": "conversation_selection",
+      "channel_id": "U03EM9L7PFX",
+      "response_url": "https://hooks.slack.com/app/T4QSPCKDW/3978811587266/j7EdJCTKJcjG1YELfzZKVICR"
+    }
+  ],
+  "is_enterprise_install": false,
+  "enterprise": null
+}

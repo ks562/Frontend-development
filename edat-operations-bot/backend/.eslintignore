@@ -1,0 +1,4 @@
+# TypeScript output files
+dist
+
+knexfile.ts

@@ -1,0 +1,108 @@
+{% set pageSection = 'codeChecks' %}
+{% set pageTitle = metadataType.name + ' - metadataType' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="/metadata-types">metadataTypes</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ metadataType.name }}
+    </li>
+  </ol>
+</nav>
+<div class="mb-5">
+  {% if error %}
+    <div class="alert alert-danger">
+      <p>There's a problem: {{ error.message }}</p>
+      <ul class="mb-0">
+      {% for item in error.context.errors %}
+        <li>{{ item.field }}: {{ item.error }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post">
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="name" class="form-label fw-bold">Name</label>
+        {% if user.isAdmin and editMode %}
+          <input id="name" type="text" name="name" value="{{metadataType.name }}" class="form-control"/>
+        {% else %}
+          <div id="name">{{ metadataType.name }}</div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="directoryName" class="form-label fw-bold">Directory Name</label>
+        {% if user.isAdmin and editMode %}
+          <input id="directoryName" type="text" name="directoryName" value="{{metadataType.directoryName }}" class="form-control"/>
+        {% else %}
+          <div id="directoryName">{{ metadataType.directoryName }}</div>
+        {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="suffix" class="form-label fw-bold">Suffix</label>
+          {% if user.isAdmin and editMode %}
+            <input id="suffix" type="text" name="suffix" value="{{metadataType.suffix }}" class="form-control"/>
+          {% else %}
+            <div id="suffix">{{ metadataType.suffix }}</div>
+          {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="hasMetaFile" class="form-label fw-bold">Meta File</label>
+        {% if user.isAdmin and editMode %}
+          <input id="hasMetaFile" type="text" name="hasMetaFile" value="{{metadataType.hasMetaFile }}" class="form-control"/>
+        {% else %}
+          <div id="hasMetaFile">{{ metadataType.hasMetaFile }}</div>
+        {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="inFolder" class="form-label fw-bold">In Folder</label>
+        {% if user.isAdmin and editMode %}
+          <input id="inFolder" type="text" name="inFolder" value="{{metadataType.inFolder }}" class="form-control"/>
+        {% else %}
+          <div id="inFolder">{{ metadataType.inFolder }}</div>
+        {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="children" class="form-label fw-bold">Children</label>
+        {% if user.isAdmin and editMode %}
+          <input id="children" type="text" name="children" value="{{metadataType.children }}" class="form-control"/>
+        {% else %}
+          <div id="children">{{ metadataType.children }}</div>
+        {% endif%}
+      </div>
+    </div>
+
+    {% if user.isAdmin and editMode %}
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="?edit=false" class="btn btn-outline-secondary">Cancel</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+  {% if editMode %}
+    <form method="post" action="/metadata-types/{{ metadataType.name }}/delete">
+      <button type="submit" class="btn btn-danger">Unregister</button>
+    </form>
+  {% else %}
+    <a href="?edit=true" class="btn btn-secondary">Edit</a>
+  {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

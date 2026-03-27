@@ -1,0 +1,58 @@
+{% set pageSection = 'exceptions' %}
+{% set pageTitle = 'Exceptions' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="/applications">Applications</a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="/applications/{{ app.name }}">{{ app.name }}</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Exceptions</li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ app.name }}">Repositories</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/applications/{{ app.name }}/exceptions">Exceptions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ app.name }}/checkmarx-exceptions">Checkmarx Exceptions</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ app.name }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Name</th>
+      <th>Approver</th>
+      <th>Expiration</th>
+      <th>Justification</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for exception in exceptions %}
+    <tr>
+      <td>{{ exception.exceptionType }}</td>
+      <td>{{ exception.name }}</td>
+      <td>{{ exception.approvedBy }}</td>
+      <td>{{ exception.expiresAt }}</td>
+      <td>{{ exception.justification }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock body %}

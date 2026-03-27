@@ -1,0 +1,81 @@
+{% set pageSection = 'codeRepositories' %}
+{% set pageTitle = deployment.repository + ' Deployment ' + deployment.id + ' - Code Repositories' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/code-repositories">Code Repositories</a></li>
+    <li class="breadcrumb-item">
+      <a href="/code-repositories/{{ deployment.repository }}">{{ deployment.repository }}</a>
+    </li>
+    <li class="breadcrumb-item active">
+      <a href="/code-repositories/{{ deployment.repository }}/deployments">Deployments</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ deployment.id }}
+    </li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ deployment.repository }}">Information</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ deployment.repository }}/workflow-executions">Workflow Executions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/code-repositories/{{ deployment.repository }}/deployments">Deployments</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ deployment.repository }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+<div class="mb-5">
+  <h2>Information</h2>
+  <dl>
+    <div>
+      <dt>Repository</dt>
+      <dd>{{ deployment.repository }}</dd>
+    </div>
+    <div>
+      <dt>State</dt>
+      <dd>{{ deployment.state }}</dd>
+    </div>
+    <div>
+      <dt>Environment</dt>
+      <dd>{{ deployment.environment.name }}</dd>
+    </div>
+    <div>
+      <dt>Change Request ID</dt>
+      <dd>{{ deployment.changeRequestId }}</dd>
+    </div>
+    <div>
+      <dt>Github Actions Workflow Run ID</dt>
+      <dd>{{ deployment.workflowRunId }}</dd>
+    </div>
+    <div>
+      <dt>Started At</dt>
+      <dd>{{ deployment.createdAt }}</dd>
+    </div>
+  </dl>
+</div>
+
+<div class="mb-5">
+  <h2>Logs</h2>
+  <div class="card text-dark bg-light">
+    <div class="card-body">
+      <pre><code>
+      {%- for log in deployment.logs -%}
+        {{- log.content -}}
+      {%- endfor -%}
+      </code></pre>
+    </div>
+  </div>
+</div>
+{% endblock body %}

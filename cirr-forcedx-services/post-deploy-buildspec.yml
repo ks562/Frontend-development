@@ -1,0 +1,14 @@
+version: 0.2
+env:
+  variables:
+    STACK_OUTPUTS_FILE: /tmp/codebuild-stack-outputs
+phases:
+  pre_build:
+    commands:
+      - . ${CODEBUILD_SRC_DIR}/scripts/codebuild/postdeploy_prebuild.sh
+  build:
+    commands:
+      - . ${CODEBUILD_SRC_DIR}/scripts/codebuild/postdeploy_build.sh
+  post_build:
+    commands:
+      - . ${CODEBUILD_SRC_DIR}/scripts/codebuild/postdeploy_postbuild.sh

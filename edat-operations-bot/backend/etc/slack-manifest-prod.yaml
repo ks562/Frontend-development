@@ -1,0 +1,43 @@
+display_information:
+  name: EDAT Ops Bot
+  description: File a ServiceNow ticket with EDAT
+  background_color: "#2e3033"
+  long_description: This bot allows you to file ServiceNow incidents (INCs) with the EDAT operations team. You can use it to create tickets directly or you can use it in a reply to create a ticket from an existing message.
+features:
+  bot_user:
+    display_name: EDAT Ops Bot
+    always_online: false
+  shortcuts:
+    - name: Create Incident Ticket
+      type: message
+      callback_id: message_create_inc
+      description: This shortcut allows user to create an incident ticket through slack
+    - name: Create Incident Ticket
+      type: global
+      callback_id: global_create_inc
+      description: This shortcut provides user a form to create an incident ticket through slack
+  slash_commands:
+    - command: /edat-inc
+      url: https://api.ops-bot.edat.lilly.com/api/slack/command
+      description: File an incident with EDAT
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.public
+      - commands
+      - groups:read
+      - groups:write
+      - im:write
+      - mpim:read
+      - mpim:write
+      - users:read
+      - users:read.email
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://api.ops-bot.edat.lilly.com/api/slack/interactive
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

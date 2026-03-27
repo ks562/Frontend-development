@@ -1,0 +1,52 @@
+{% set pageSection = 'workflows' %}
+{% set pageTitle = workflow.id + ' - Approved Workflows' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/approved-workflows">Approved Workflows</a></li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ workflow.id }}
+    </li>
+  </ol>
+</nav>
+
+<div class="mb-3">
+  <dl>
+    <div>
+      <dt>ID</dt>
+      <dd>{{ workflow.id }}</dd>
+    </div>
+    <div>
+      <dt>Github API Link</dt>
+      <dd>
+        <a href="{{ workflow.githubUrl }}" target="_blank">
+          {{ workflow.githubUrl }}
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt>SHA 256</dt>
+      <dd>{{ workflow.sha256 }}</dd>
+    </div>
+    <div>
+      <dt>Approved By</dt>
+      <dd>{{ workflow.approvedBy }}</dd>
+    </div>
+    <div>
+      <dt>Description</dt>
+      <dd>{{ workflow.description }}</dd>
+    </div>
+  </dl>
+</div>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <form method="post" action="/approved-workflows/{{ workflow.id }}/delete">
+      <button type="submit" class="btn btn-danger">Unapprove</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock body %}

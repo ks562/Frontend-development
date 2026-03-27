@@ -1,0 +1,27 @@
+version: 0.2
+env:
+  variables:
+    NODE_ENV: production
+phases:
+  install:
+    runtime-versions:
+      python: 3.8
+      # nodejs: 14
+    commands:
+      - pip install cfn-lint
+      # - npm install --production=false
+  pre_build:
+    commands:
+      - export IMAGE_TAG=$(date -u '+%Y%m%d%H%M%S')
+      - . ${CODEBUILD_SRC_DIR}/scripts/codebuild/predeploy_prebuild.sh
+  build:
+    commands:
+      - . ${CODEBUILD_SRC_DIR}/scripts/codebuild/predeploy_build.sh
+  post_build:
+    commands:
+      - . ${CODEBUILD_SRC_DIR}/scripts/codebuild/predeploy_postbuild.sh
+artifacts:
+  files:
+    - ${TEMPLATE_PATH}
+    - ${PARAMETER_FILE_NAME}
+  discard-paths: no

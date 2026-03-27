@@ -1,0 +1,12 @@
+{% set pageSection = 'home' %}
+{% set pageTitle = 'Home' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<h1 class="text-center">{{ message }}</h1>
+
+{% if isDevelopment %}
+<pre class="bg-light my-5 p-3 rounded"><code>{{ err.stack or err.message }}</code></pre>
+{% endif %}
+{% endblock body %}

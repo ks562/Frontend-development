@@ -1,0 +1,28 @@
+{
+  "name": "@elilillyco/sfdx-deploy-utils",
+  "version": "1.0.0",
+  "description": "Utility scripts for ForceDX deploys",
+  "private": true,
+  "main": "log-wrapper.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EliLillyCo/cirr-forcedx-services.git"
+  },
+  "keywords": [
+    "salesforce"
+  ],
+  "author": "Eli Lilly & Co",
+  "contributors": [
+    "Andrew Pensinger <pensinger_andrew@network.lilly.com>"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "axios": "^0.24.0"
+  },
+  "devDependencies": {
+    "jest": "^27.5.1"
+  }
+}

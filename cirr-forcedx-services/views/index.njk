@@ -1,0 +1,20 @@
+{% set pageSection = 'home' %}
+{% set pageTitle = 'Home' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<h1>ForceDX Actions Management Console</h1>
+
+<p>
+This website is used to manage the integration between Github Actions and Salesforce app deployments.
+</p>
+
+<ul>
+  <li>Click <a href="/environments">Environments</a> to manage Salesforce deployment environments (accounts).</li>
+  <li>Click <a href="/code-repositories">Repositories</a> to manage  Salesforce app Github repositories.</li>
+  <li>Click <a href="/applications">Exceptions</a> to manage code check exceptions.</li>
+  <li>Click <a href="/metadata-types">Code Checks</a> to manage the data used by the code checker.</li>
+  <li>Click <a href="/approved-workflows">Workflows</a> to managed the approved Github Actions workflow file versions.</li>
+</ul>
+{% endblock body %}

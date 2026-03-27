@@ -1,0 +1,179 @@
+{% set pageSection = 'exceptions' %}
+{% set pageTitle = 'Exceptions' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="/applications">Applications</a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="/applications/{{ checkmarxException.application.name }}">{{ checkmarxException.application.name }}</a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="/applications/{{ checkmarxException.application.name }}/checkmarx-exceptions">Checkmarx Exceptions</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ checkmarxException.id }}
+    </li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ checkmarxException.application.name }}">Repositories</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ checkmarxException.application.name }}/exceptions">Exceptions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/applications/{{ checkmarxException.application.name }}/checkmarx-exceptions">Checkmarx Exceptions</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ checkmarxException.application.name }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+<div class="mb-5">
+  {% if error %}
+    <div class="alert alert-danger">
+      <p>There's a problem: {{ error.message }}</p>
+      <ul class="mb-0">
+      {% for item in error.context.errors %}
+        <li>{{ item.field}}: {{ item.error }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post">
+    <div class="row mb-3">
+      <div class="col-md-6 col-lg-4">
+        <label for="queryName" class="form-label fw-bold">Query Name</label>
+      {% if user.isAdmin and editMode %}
+        <input
+          id="queryName"
+          type="text"
+          name="queryName"
+          class="form-control"
+          value="{{ checkmarxException.queryName }}"
+        />
+      {% else %}
+        <div id="queryName">{{ checkmarxException.queryName }}</div>
+      {% endif %}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="file" class="form-label fw-bold">File</label>
+      {% if user.isAdmin and editMode %}
+        <input
+          id="file"
+          type="text"
+          name="file"
+          class="form-control"
+          value="{{ checkmarxException.file }}"
+        />
+      {% else %}
+        <div id="file">{{ checkmarxException.file }}</div>
+      {% endif %}
+      </div>
+      <div class="col-md-3">
+        <label for="line" class="form-label fw-bold">Line</label>
+      {% if user.isAdmin and editMode %}
+        <input
+          id="line"
+          type="text"
+          name="line"
+          class="form-control"
+          value="{{ checkmarxException.line }}"
+        />
+      {% else %}
+        <div id="line">{{ checkmarxException.line }}</div>
+      {% endif %}
+      </div>
+      <div class="col-md-3">
+        <label for="column" class="form-label fw-bold">Column</label>
+      {% if user.isAdmin and editMode %}
+        <input
+          id="column"
+          type="text"
+          name="column"
+          class="form-control"
+          value="{{ checkmarxException.column }}"
+        />
+      {% else %}
+        <div id="column">{{ checkmarxException.column }}</div>
+      {% endif %}
+      </div>
+    {% if user.isAdmin and editMode %}
+      <div id="regexHelp" class="col-12 form-text">
+        Line and column are <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions" target="_blank">regular expressions</a>.
+        The input <code>*</code> is automatically rewritten to <code>^.*</code>.
+        <a href="https://regexr.com/?engine=js" target="_blank">RegExr</a> is a helpful tool for testing out regular expression patterns.
+      </div>
+    {% endif %}
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-6 col-lg-4">
+        <label for="expiresAt" class="form-label fw-bold">Expiration Date</label>
+      {% if user.isAdmin and editMode %}
+        <input
+          id="expiresAt"
+          type="datetime-local"
+          name="expiresAt"
+          class="form-control"
+          aria-describedby="expiresAtHelp"
+          value="{{ checkmarxException.expiresAt.toISOString().slice(0, 16) }}"
+        />
+        <div id="expiresAtHelp" class="form-text">
+          Expiration date and time of this exceptions in the UTC timezone.
+        </div>
+      {% else %}
+        <div id="expiresAt">{{ checkmarxException.expiresAt }}</div>
+      {% endif %}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-lg">
+        <label for="approvedBy" class="form-label fw-bold">Approved By</label>
+        <div id="approvedBy">{{ checkmarxException.approvedBy }}</div>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-lg">
+        <label for="justification" class="form-label fw-bold">Justification</label>
+      {% if user.isAdmin and editMode %}
+        <textarea
+          id="justification"
+          name="justification"
+          class="form-control"
+          rows="3"
+        >{{ checkmarxException.justification }}</textarea>
+      {% else %}
+        <div id="justification">{{ checkmarxException.justification }}</div>
+      {% endif %}
+      </div>
+    </div>
+    {% if user.isAdmin and editMode %}
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="?edit=false" class="btn btn-outline-secondary">Cancel</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+  {% if editMode %}
+    <form method="post" action="/checkmarx-exceptions/{{ checkmarxException.id }}/delete">
+      <button type="submit" class="btn btn-danger">Unregister</button>
+    </form>
+  {% else %}
+    <a href="?edit=true" class="btn btn-secondary">Edit</a>
+  {% endif %}
+  </div>
+{% endif %}
+{% endblock body %}

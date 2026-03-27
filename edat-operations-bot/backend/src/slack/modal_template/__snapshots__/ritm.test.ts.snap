@@ -1,0 +1,662 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`build RITM modal with input values 1`] = `
+"{
+  "type": "modal",
+  "title": {
+    "type": "plain_text",
+    "text": "Create a Requested Item"
+  },
+  "blocks": [
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Specify the platform or tool"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "platform_tool_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a playform or tool"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "--None--"
+            },
+            "value": "--None--"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Appium"
+            },
+            "value": "Appium"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Artifactory"
+            },
+            "value": "Artifactory"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "AWS Tools"
+            },
+            "value": "AWS Tools"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Confluence"
+            },
+            "value": "Confluence"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Contentful"
+            },
+            "value": "Contentful"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "EverBridge"
+            },
+            "value": "EverBridge"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Force.com"
+            },
+            "value": "Force.com"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Github"
+            },
+            "value": "Github"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Heroku"
+            },
+            "value": "Heroku"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "HPE ALM"
+            },
+            "value": "HPE ALM"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Jenkins/CloudBees"
+            },
+            "value": "Jenkins/CloudBees"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Jira Software"
+            },
+            "value": "Jira Software"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "LucidChart"
+            },
+            "value": "LucidChart"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "ProChain"
+            },
+            "value": "ProChain"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "RoadMunk"
+            },
+            "value": "RoadMunk"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Sauce Labs"
+            },
+            "value": "Sauce Labs"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Selenium"
+            },
+            "value": "Selenium"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Slack"
+            },
+            "value": "Slack"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Synk"
+            },
+            "value": "Synk"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Other"
+            },
+            "value": "Other"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "Artifactory"
+          },
+          "value": "Artifactory"
+        }
+      },
+      "block_id": "platform_tool"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Specify the Request Type"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "request_type_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a request type"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "--None--"
+            },
+            "value": "--None--"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Audit"
+            },
+            "value": "Audit"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Exception"
+            },
+            "value": "Exception"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "General Consultancy"
+            },
+            "value": "General Consultancy"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "How to"
+            },
+            "value": "How to"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Information Required"
+            },
+            "value": "Information Required"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "New Project"
+            },
+            "value": "New Project"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "New Accelerator Request"
+            },
+            "value": "New Accelerator Request"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Other"
+            },
+            "value": "Other"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "Information Required"
+          },
+          "value": "Information Required"
+        }
+      },
+      "block_id": "request_type"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Short Description"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "short_description",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Add a short description of the request"
+        },
+        "initial_value": "Please provide information on how Artifactory caches packages."
+      },
+      "block_id": "short_description"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Delivery location based on current records"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "location",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Delivery location"
+        },
+        "initial_value": "Indianapolis"
+      },
+      "block_id": "location"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Select a chat or channel where you send the ticket link"
+      },
+      "element": {
+        "type": "conversations_select",
+        "action_id": "conversation_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a conversation"
+        },
+        "default_to_current_conversation": true,
+        "response_url_enabled": true
+      },
+      "block_id": "conversations",
+      "optional": true
+    }
+  ],
+  "submit": {
+    "type": "plain_text",
+    "text": "Submit"
+  },
+  "private_metadata": "01234567891123456789212345678931",
+  "callback_id": "ritm_modal"
+}"
+`;
+
+exports[`can build RITM modal 1`] = `
+"{
+  "type": "modal",
+  "title": {
+    "type": "plain_text",
+    "text": "Create a Requested Item"
+  },
+  "blocks": [
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Specify the platform or tool"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "platform_tool_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a playform or tool"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "--None--"
+            },
+            "value": "--None--"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Appium"
+            },
+            "value": "Appium"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Artifactory"
+            },
+            "value": "Artifactory"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "AWS Tools"
+            },
+            "value": "AWS Tools"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Confluence"
+            },
+            "value": "Confluence"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Contentful"
+            },
+            "value": "Contentful"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "EverBridge"
+            },
+            "value": "EverBridge"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Force.com"
+            },
+            "value": "Force.com"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Github"
+            },
+            "value": "Github"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Heroku"
+            },
+            "value": "Heroku"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "HPE ALM"
+            },
+            "value": "HPE ALM"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Jenkins/CloudBees"
+            },
+            "value": "Jenkins/CloudBees"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Jira Software"
+            },
+            "value": "Jira Software"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "LucidChart"
+            },
+            "value": "LucidChart"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "ProChain"
+            },
+            "value": "ProChain"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "RoadMunk"
+            },
+            "value": "RoadMunk"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Sauce Labs"
+            },
+            "value": "Sauce Labs"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Selenium"
+            },
+            "value": "Selenium"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Slack"
+            },
+            "value": "Slack"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Synk"
+            },
+            "value": "Synk"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Other"
+            },
+            "value": "Other"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "--None--"
+          },
+          "value": "--None--"
+        }
+      },
+      "block_id": "platform_tool"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Specify the Request Type"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "request_type_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a request type"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "--None--"
+            },
+            "value": "--None--"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Audit"
+            },
+            "value": "Audit"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Exception"
+            },
+            "value": "Exception"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "General Consultancy"
+            },
+            "value": "General Consultancy"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "How to"
+            },
+            "value": "How to"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Information Required"
+            },
+            "value": "Information Required"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "New Project"
+            },
+            "value": "New Project"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "New Accelerator Request"
+            },
+            "value": "New Accelerator Request"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Other"
+            },
+            "value": "Other"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "--None--"
+          },
+          "value": "--None--"
+        }
+      },
+      "block_id": "request_type"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Short Description"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "short_description",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Add a short description of the request"
+        }
+      },
+      "block_id": "short_description"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Delivery location based on current records"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "location",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Delivery location"
+        },
+        "initial_value": "HOM WORKS AT HOME"
+      },
+      "block_id": "location"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Select a chat or channel where you send the ticket link"
+      },
+      "element": {
+        "type": "conversations_select",
+        "action_id": "conversation_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a conversation"
+        },
+        "default_to_current_conversation": true,
+        "response_url_enabled": true
+      },
+      "block_id": "conversations",
+      "optional": true
+    }
+  ],
+  "submit": {
+    "type": "plain_text",
+    "text": "Submit"
+  },
+  "private_metadata": "01234567891123456789212345678931",
+  "callback_id": "ritm_modal"
+}"
+`;

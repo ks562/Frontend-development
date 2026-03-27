@@ -1,0 +1,123 @@
+{% set pageSection = 'workflows' %}
+{% set pageTitle = 'Approved Workflows' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">Approved Workflows</li>
+  </ol>
+</nav>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Approve Workflow Version</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There's a problem: {{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field}}: {{ item.error }}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row">
+        <div class="col-lg mb-3">
+          <label for="repo" class="form-label">Repository</label>
+          <input
+            id="repo"
+            type="text"
+            name="repo"
+            value=".github"
+            class="form-control"
+            aria-describedby="repoHelp"
+          />
+          <div id="repoHelp" class="form-text">Repository name without owner name.</div>
+        </div>
+        <div class="col-lg mb-3">
+          <label for="path" class="form-label">Path</label>
+          <input
+            id="path"
+            type="text"
+            name="path"
+            value="workflow-templates/forcedx/forcedx-cd.yml"
+            class="form-control"
+            aria-describedby="pathHelp"
+          />
+          <div id="pathHelp" class="form-text">
+            Path to the workflow file within the repostiory.
+          </div>
+        </div>
+        <div class="col-lg mb-3">
+          <label for="ref" class="form-label">Ref</label>
+          <input
+            id="ref"
+            type="text"
+            name="ref"
+            value="main"
+            class="form-control"
+            aria-describedby="refHelp"
+          />
+          <div id="refHelp" class="form-text">
+            Branch name or commit hash
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          class="form-control"
+          rows="3"
+        ></textarea>
+      </div>
+      <input
+        id="approvedBy"
+        type="hidden"
+        name="approvedBy"
+        value="{{ user.name }}"
+        class="form-control"
+      />
+      <button type="submit" class="btn btn-primary">Approve</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if workflows !== undefined %}
+  <div class="mb-5">
+    <h2>Approved Workflows</h2>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>SHA 256</th>
+          <th>Approved By</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for workflow in workflows %}
+        <tr>
+          <td>
+            <a href="/approved-workflows/{{ workflow.id }}">
+              {{ workflow.id }}
+            </a>
+          </td>
+          <td>
+            <a href="{{ workflow.githubUrl }}" target="_blank" title="{{ workflow.sha256 }}">
+              {{ workflow.sha256 | truncate(7) }}
+            </a>
+          </td>
+          <td>{{ workflow.approvedBy }}</td>
+          <td>{{ workflow.description }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock body %}

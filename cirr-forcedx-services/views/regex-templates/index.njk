@@ -1,0 +1,117 @@
+{% set pageSection = 'codeChecks' %}
+{% set pageTitle = 'Code Checks' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/metadata-types">Metadata Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/permissions">Permissions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/regex-template-types">Regex Template Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/regex-templates">Regex Templates</a>
+  </li>
+</ul>
+
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Register a Regex Template</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There is a problem:{{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field }}: {{ item.error}}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="regexTemplateTypeId" class="form-label">Type</label>
+          <select
+            name="regexTemplateTypeId"
+            id="regexTemplateTypeId"
+            class="form-select"
+          >
+          {% for regexTemplateType in regexTemplateTypes%}
+            <option value="{{regexTemplateType.id}}">{{regexTemplateType.name}}</option>
+          {% endfor%}
+          </select>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="pattern" class="form-label">Pattern</label>
+          <input
+            id="pattern"
+            type="text"
+            name="pattern"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="approvedBy" class="form-label">Approver</label>
+          <input
+            id="approvedBy"
+            type="text"
+            name="approvedBy"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="description" class="form-label">Description</label>
+          <input
+            id="description"
+            type="text"
+            name="description"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if regexTemplates !== undefined %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Pattern</th>
+        <th>Approver</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for regexTemplate in regexTemplates %}
+      <tr>
+        <td><a href="/regex-templates/{{regexTemplate.id}}">{{ regexTemplate.id }}</a></td>
+        {% for regexTemplateType in regexTemplateTypes %}
+          {% if regexTemplate.regexTemplateTypeId === regexTemplateType.id %}
+            <td>{{ regexTemplateType.name}}</td>
+          {% endif %}
+        {% endfor %}
+        <td><pre><code>{{ regexTemplate.pattern }}</code></pre></td>
+        <td>{{ regexTemplate.approvedBy }}</td>
+        <td>{{ regexTemplate.description }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock body %}

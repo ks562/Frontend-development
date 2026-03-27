@@ -1,0 +1,197 @@
+{
+  "type": "view_submission",
+  "team": { "id": "T4QSPCKDW", "domain": "elililly-sandbox" },
+  "user": {
+    "id": "U03EM9L7PFX",
+    "username": "gu_xiang",
+    "name": "gu_xiang",
+    "team_id": "T4QSPCKDW"
+  },
+  "api_app_id": "A03E9DS2WA3",
+  "token": "2mksCMV9XKYgXOmyfFaN1Zqw",
+  "trigger_id": "3849411841268.160907427472.1d23c0f9b931f0d201c1b2d387a403e9",
+  "view": {
+    "id": "V03R9J6MNF3",
+    "team_id": "T4QSPCKDW",
+    "type": "modal",
+    "blocks": [
+      {
+        "type": "input",
+        "block_id": "short_description",
+        "label": { "type": "plain_text", "text": "Short Description", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "plain_text_input",
+          "action_id": "short_description",
+          "initial_value": "test",
+          "dispatch_action_config": { "trigger_actions_on": ["on_enter_pressed"] }
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "impact",
+        "label": { "type": "plain_text", "text": "Impact", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "static_select",
+          "action_id": "impact_selection",
+          "placeholder": { "type": "plain_text", "text": "Choose the impact", "emoji": true },
+          "initial_option": {
+            "text": { "type": "plain_text", "text": "Low", "emoji": true },
+            "value": "3"
+          },
+          "options": [
+            { "text": { "type": "plain_text", "text": "High", "emoji": true }, "value": "1" },
+            { "text": { "type": "plain_text", "text": "Medium", "emoji": true }, "value": "2" },
+            { "text": { "type": "plain_text", "text": "Low", "emoji": true }, "value": "3" }
+          ]
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "urgency",
+        "label": { "type": "plain_text", "text": "Urgency", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "static_select",
+          "action_id": "urgency_selection",
+          "placeholder": { "type": "plain_text", "text": "Choose the urgency", "emoji": true },
+          "initial_option": {
+            "text": { "type": "plain_text", "text": "Low", "emoji": true },
+            "value": "3"
+          },
+          "options": [
+            { "text": { "type": "plain_text", "text": "High", "emoji": true }, "value": "1" },
+            { "text": { "type": "plain_text", "text": "Medium", "emoji": true }, "value": "2" },
+            { "text": { "type": "plain_text", "text": "Low", "emoji": true }, "value": "3" }
+          ]
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "assignment_group",
+        "label": { "type": "plain_text", "text": "Assignment Group", "emoji": true },
+        "optional": false,
+        "dispatch_action": false,
+        "element": {
+          "type": "static_select",
+          "action_id": "assignment_group_selection",
+          "placeholder": { "type": "plain_text", "text": "Select a group", "emoji": true },
+          "initial_option": {
+            "text": { "type": "plain_text", "text": "OTHER-EDAT-SUPPORT", "emoji": true },
+            "value": "OTHER-EDAT-SUPPORT"
+          },
+          "options": [
+            {
+              "text": { "type": "plain_text", "text": "OTHER-EDAT-SUPPORT", "emoji": true },
+              "value": "OTHER-EDAT-SUPPORT"
+            },
+            {
+              "text": { "type": "plain_text", "text": "AWS-EDAT-SUPPORT", "emoji": true },
+              "value": "AWS-EDAT-SUPPORT"
+            },
+            {
+              "text": { "type": "plain_text", "text": "CONTENTFUL-EDAT-SUPPORT", "emoji": true },
+              "value": "CONTENTFUL-EDAT-SUPPORT"
+            },
+            {
+              "text": { "type": "plain_text", "text": "GITHUB-EDAT-SUPPORT", "emoji": true },
+              "value": "GITHUB-EDAT-SUPPORT"
+            },
+            {
+              "text": { "type": "plain_text", "text": "HEROKU-EDAT-SUPPORT", "emoji": true },
+              "value": "HEROKU-EDAT-SUPPORT"
+            }
+          ]
+        }
+      },
+      {
+        "type": "input",
+        "block_id": "conversations",
+        "label": {
+          "type": "plain_text",
+          "text": "Select a conversation where you send the ticket link",
+          "emoji": true
+        },
+        "optional": true,
+        "dispatch_action": false,
+        "element": {
+          "type": "conversations_select",
+          "action_id": "conversation_selection",
+          "default_to_current_conversation": true,
+          "response_url_enabled": true,
+          "placeholder": { "type": "plain_text", "text": "Select a conversation", "emoji": true },
+          "initial_conversation": "U03EM9L7PFX"
+        }
+      }
+    ],
+    "private_metadata": "",
+    "callback_id": "",
+    "state": {
+      "values": {
+        "short_description": {
+          "short_description": { "type": "plain_text_input", "value": "test the response" }
+        },
+        "impact": {
+          "impact_selection": {
+            "type": "static_select",
+            "selected_option": {
+              "text": { "type": "plain_text", "text": "Low", "emoji": true },
+              "value": "3"
+            }
+          }
+        },
+        "urgency": {
+          "urgency_selection": {
+            "type": "static_select",
+            "selected_option": {
+              "text": { "type": "plain_text", "text": "Low", "emoji": true },
+              "value": "3"
+            }
+          }
+        },
+        "assignment_group": {
+          "assignment_group_selection": {
+            "type": "static_select",
+            "selected_option": {
+              "text": { "type": "plain_text", "text": "OTHER-EDAT-SUPPORT", "emoji": true },
+              "value": "OTHER-EDAT-SUPPORT"
+            }
+          }
+        },
+        "conversations": {
+          "conversation_selection": {
+            "type": "conversations_select",
+            "selected_conversation": "U03EM9L7PFX",
+            "response_url_enabled": true
+          }
+        }
+      }
+    },
+    "hash": "1658771564.CfGhPEdq",
+    "title": { "type": "plain_text", "text": "Creating Incident Ticket", "emoji": true },
+    "clear_on_close": false,
+    "notify_on_close": false,
+    "close": null,
+    "submit": { "type": "plain_text", "text": "Submit", "emoji": true },
+    "previous_view_id": null,
+    "root_view_id": "V03R9J6MNF3",
+    "app_id": "A03E9DS2WA3",
+    "external_id": "",
+    "app_installed_team_id": "T4QSPCKDW",
+    "bot_id": "B03F2MTV509"
+  },
+  "response_urls": [
+    {
+      "block_id": "conversations",
+      "action_id": "conversation_selection",
+      "channel_id": "U03EM9L7PFX",
+      "response_url": "https:\\/\\/hooks.slack.com\\/app\\/T4QSPCKDW\\/3846979179842\\/rWqVBpooiiIMMVxuVsC2ODx9"
+    }
+  ],
+  "is_enterprise_install": false,
+  "enterprise": null
+}

@@ -1,0 +1,27 @@
+{
+  "Parameters": {
+    "DeployEnvironment": "qa",
+    "ServiceName": "edat-operations-bot",
+    "CostCenter": "100AAM6",
+    "CostCenterApprover": "C235637",
+    "SystemOwner": "RM95947",
+    "SystemCustodian": "RM95947",
+    "PrimaryItContact": "C274063",
+    "Level1BusinessArea": "GIS",
+    "DataClassification": "Yellow",
+    "Hipaa": "No",
+    "PublicSubnets": "subnet-02acad0a48f1315b7,subnet-0c0a3a6a1a0567261,subnet-005c296e85f17e3a7",
+    "PrivateSubnets": "subnet-04619ee88fd82a888,subnet-08c15cf9db72aef4b,subnet-0a15c457c7e35ff7f"
+  },
+  "Tags": {
+    "CostCenter": "100AAM6",
+    "CostCenterApprover": "C235637",
+    "SystemOwner": "RM95947",
+    "SystemCustodian": "RM95947",
+    "PrimaryItContact": "C274063",
+    "Level1BusinessArea": "GIS",
+    "DataClassification": "Yellow",
+    "Hipaa": "No"
+  },
+  "StackPolicy": {}
+}

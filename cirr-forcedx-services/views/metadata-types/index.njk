@@ -1,0 +1,153 @@
+{% set pageSection = 'codeChecks' %}
+{% set pageTitle = 'Code Checks' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link active" href="/metadata-types">Metadata Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/permissions">Permissions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/regex-template-types">Regex Template Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/regex-templates">Regex Templates</a>
+  </li>
+</ul>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Register Salesforce MetadataTypes</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There's a problem: {{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field}}: {{ item.error }}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="name" class="form-label">Name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="directoryName" class="form-label">Directory Name</label>
+          <input
+            id="directoryName"
+            type="text"
+            name="directoryName"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="suffix" class="form-label">Suffix</label>
+          <input
+            id="suffix"
+            type="text"
+            name="suffix"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <input
+          id="hasMetaFile"
+          type="checkbox"
+          name="hasMetaFile"
+          class="form-check-input"
+        />
+        <label for="hasMetaFile" class="form-check-label">
+          Meta File
+        </label>
+      </div>
+
+      <div class="mb-3">
+        <input
+          id="inFolder"
+          type="checkbox"
+          name="inFolder"
+          class="form-check-input"
+        />
+        <label for="inFolder" class="form-check-label">
+          In Folder
+        </label>
+      </div>
+
+       <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="children" class="form-label">Children</label>
+          <input
+            id="children"
+            type="text"
+            name="children"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+  </div>
+{% endif %}
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Directory Name</th>
+      <th>Suffix</th>
+      <th>Meta File</th>
+      <th>In Folder</th>
+      <th>Children</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for metadataType in metadataTypes %}
+    <tr>
+      <td>
+      <a href="/metadata-types/{{ metadataType.name }}">
+            {{ metadataType.name }}
+      </a>
+      </td>
+      {# <td>{{ metadataType.name }}</td> #}
+      <td>{{ metadataType.directoryName }}</td>
+      <td>{{ metadataType.suffix }}</td>
+      <td>
+        {% if metadataType.hasMetaFile %}
+          <i class="bi-check" role="img" aria-label="True"></i>
+        {% else %}
+          <span class="visually-hidden">False</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if metadataType.inFolder %}
+          <i class="bi-check" role="img" aria-label="True"></i>
+        {% else %}
+          <span class="visually-hidden">False</span>
+        {% endif %}
+      </td>
+      <td>{{ metadataType.children }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock body %}

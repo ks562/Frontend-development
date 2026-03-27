@@ -1,0 +1,104 @@
+{% set pageSection = 'codeChecks' %}
+{% set pageTitle = 'Code Checks' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/metadata-types">Metadata Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/permissions">Permissions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/regex-template-types">Regex Template Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/regex-templates">Regex Templates</a>
+  </li>
+</ul>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Register a Permission</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There's a problem: {{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field}}: {{ item.error }}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="name" class="form-label">Name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="apiName" class="form-label">API Name</label>
+          <input id="apiName" type="text" name="apiName" class="form-control">
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="rating" class="form-label">Rating</label>
+          <input id="rating" type="text" name="rating" class="form-control">
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="description" class="form-label">Description</label>
+          <input id="description" type="text" name="description" class="form-control">
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="notes" class="form-label">Notes</label>
+          <input id="notes" type="text" name="notes" class="form-control">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if permissions != undefined %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>API Name</th>
+      <th>Rating</th>
+      <th>Description</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for permission in permissions %}
+    <tr>
+      <td>
+        <a href="/permissions/{{ permission.id }}">
+          {{ permission.name }}
+        </a>
+      </td>
+      <td>{{ permission.apiName }}</td>
+      <td>{{ permission.rating }}</td>
+      <td>{{ permission.description }}</td>
+      <td>{{ permission.notes }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock body %}

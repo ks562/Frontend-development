@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "---> Backend"
+pushd backend > /dev/null
+npm run build -- --noEmit
+npm run lint
+npm test
+popd > /dev/null
+
+echo
+echo "---> Frontend"
+pushd frontend > /dev/null
+npm run check-ts
+npm run lint
+# TODO Unit tests for frontend
+# npm test
+popd > /dev/null
+
+echo "---> CloudFormation"
+cfn-lint --template template.yml

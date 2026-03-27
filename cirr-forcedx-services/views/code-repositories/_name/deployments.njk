@@ -1,0 +1,58 @@
+{% set pageSection = 'codeRepositories' %}
+{% set pageTitle = codeRepo.name + ' - Code Repositories' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/code-repositories">Code Repositories</a></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a href="/code-repositories/{{ codeRepo.name }}">{{ codeRepo.name }}</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Deployments</li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}">Information</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/workflow-executions">Workflow Executions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/code-repositories/{{ codeRepo.name }}/deployments">Deployments</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Run ID</th>
+      <th>State</th>
+      <th>Change Request</th>
+      <th>Environment</th>
+      <th>Timestamp</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for deployment in deployments %}
+    <tr>
+      <td><a href="/deployments/{{ deployment.id }}/logs">{{ deployment.id }}</a></td>
+      <td>{{ deployment.workflowRunId }}</td>
+      <td>{{ deployment.state }}</td>
+      <td>{{ deployment.changeRequestId }}</td>
+      <td>{{ deployment.environment.name }}</td>
+      <td>{{ deployment.createdAt }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock body %}

@@ -1,0 +1,156 @@
+{% set pageSection = 'exceptions' %}
+{% set pageTitle = 'Exceptions' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="/applications">Applications</a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="/applications/{{ app.name }}">{{ app.name }}</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Checkmarx Exceptions</li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ app.name }}">Repositories</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ app.name }}/exceptions">Exceptions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/applications/{{ app.name }}/checkmarx-exceptions">Checkmarx Exceptions</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/applications/{{ app.name }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Add Checkmarx Exception</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There's a problem: {{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field}}: {{ item.error }}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="queryName" class="form-label">Query Name</label>
+          <input
+            id="queryName"
+            type="text"
+            name="queryName"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="file" class="form-label">File</label>
+          <input
+            id="file"
+            type="text"
+            name="file"
+            class="form-control"
+          />
+        </div>
+        <div class="col-md-3">
+          <label for="line" class="form-label">Line</label>
+          <input
+            id="line"
+            type="text"
+            name="line"
+            class="form-control"
+          />
+        </div>
+        <div class="col-md-3">
+          <label for="column" class="form-label">Column</label>
+          <input
+            id="column"
+            type="text"
+            name="column"
+            class="form-control"
+          />
+        </div>
+        <div id="regexHelp" class="col-12 form-text">
+          Line and column are <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions" target="_blank">regular expressions</a>.
+          The input <code>*</code> is automatically rewritten to <code>^.*</code>.
+          <a href="https://regexr.com/?engine=js" target="_blank">RegExr</a> is a helpful tool for testing out regular expression patterns.
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="expiresAt" class="form-label">Expiration Date</label>
+          <input
+            id="expiresAt"
+            type="datetime-local"
+            name="expiresAt"
+            class="form-control"
+            aria-describedby="expiresAtHelp"
+          />
+          <div id="expiresAtHelp" class="form-text">
+            Expiration date and time of this exceptions in the UTC timezone.
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-lg">
+          <label for="justification" class="form-label">Justification</label>
+          <textarea
+            id="justification"
+            name="justification"
+            class="form-control"
+            rows="3"
+          ></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if checkmarxExceptions %}
+<table class="table mb-5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Query Name</th>
+      <th>File</th>
+      <th>Line</th>
+      <th>Column</th>
+      <th>Approver</th>
+      <th>Expiration</th>
+      <th>Justification</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for exception in checkmarxExceptions %}
+    <tr>
+      <td><a href="/checkmarx-exceptions/{{ exception.id }}">{{ exception.id }}</a></td>
+      <td>{{ exception.queryName }}</td>
+      <td>{{ exception.file }}</td>
+      <td>{{ exception.line }}</td>
+      <td>{{ exception.column }}</td>
+      <td>{{ exception.approvedBy }}</td>
+      <td>{{ exception.expiresAt }}</td>
+      <td>{{ exception.justification }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock body %}

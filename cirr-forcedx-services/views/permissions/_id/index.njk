@@ -1,0 +1,97 @@
+{% set pageSection = 'permissions' %}
+{% set pageTitle = permission.name + ' - Permissions' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="/permissions">Permissions</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ permission.name }}
+    </li>
+  </ol>
+</nav>
+<div class="mb-5">
+  {% if error %}
+    <div class="alert alert-danger">
+      <p>There's a problem: {{ error.message }}</p>
+      <ul class="mb-0">
+      {% for item in error.context.errors %}
+        <li>{{ item.field }}: {{ item.error }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post">
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="name" class="form-label fw-bold">Name</label>
+        {% if user.isAdmin and editMode %}
+          <input id="name" type="text" name="name" value="{{permission.name }}" class="form-control"/>
+        {% else %}
+          <div id="name">{{ permission.name }}</div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="apiName" class="form-label fw-bold">API Name</label>
+        {% if user.isAdmin and editMode %}
+          <input id="apiName" type="text" name="apiName" value="{{permission.apiName }}" class="form-control"/>
+        {% else %}
+          <div id="apiName">{{ permission.apiName }}</div>
+        {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="rating" class="form-label fw-bold">Rating</label>
+          {% if user.isAdmin and editMode %}
+            <input id="rating" type="text" name="rating" value="{{permission.rating }}" class="form-control"/>
+          {% else %}
+            <div id="rating">{{ permission.rating }}</div>
+          {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="description" class="form-label fw-bold">Description</label>
+        {% if user.isAdmin and editMode %}
+          <input id="description" type="text" name="description" value="{{permission.description }}" class="form-control"/>
+        {% else %}
+          <div id="description">{{ permission.description }}</div>
+        {% endif%}
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="notes" class="form-label fw-bold">Notes</label>
+        {% if user.isAdmin and editMode %}
+          <input id="notes" type="text" name="notes" value="{{permission.notes }}" class="form-control"/>
+        {% else %}
+          <div id="notes">{{ permission.notes }}</div>
+        {% endif%}
+      </div>
+    </div>
+    {% if user.isAdmin and editMode %}
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="?edit=false" class="btn btn-outline-secondary">Cancel</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+  {% if editMode %}
+    <form method="post" action="/permissions/{{ permission.id }}/delete">
+      <button type="submit" class="btn btn-danger">Unregister</button>
+    </form>
+  {% else %}
+    <a href="?edit=true" class="btn btn-secondary">Edit</a>
+  {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

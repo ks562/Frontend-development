@@ -1,0 +1,27 @@
+{
+  "Parameters": {
+    "DeployEnvironment": "qa",
+    "AppName": "edat-modules-telemetry-tool-spa",
+    "CostCenter": "C000000",
+    "CostCenterApprover": "C198353",
+    "SystemOwner": "L000082",
+    "SystemCustodian": "L000082",
+    "PrimaryItContact": "L000082",
+    "Level1BusinessArea": "Global Services",
+    "DataClassification": "Green",
+    "Hipaa": "Yes",
+    "ApplicationDomain": "modulestelemetry.qa.ims.edat.lilly.com",
+    "PublicHostedZoneId": "Z05656361I5UP9FXK8JN6"
+  },
+  "Tags": {
+    "CostCenter": "C000000",
+    "CostCenterApprover": "C198353",
+    "SystemOwner": "L000082",
+    "SystemCustodian": "L000082",
+    "PrimaryItContact": "L000082",
+    "Level1BusinessArea": "Global Services",
+    "DataClassification": "Green",
+    "Hipaa": "Yes"
+  },
+  "StackPolicy": {}
+}

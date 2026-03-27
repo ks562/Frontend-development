@@ -1,0 +1,25 @@
+{
+  "Parameters": {
+    "DeployEnvironment": "qa",
+    "ServiceName": "cirr-forcedx-services",
+    "CostCenter": "100AAM6",
+    "CostCenterApprover": "C235637",
+    "SystemOwner": "AA92645",
+    "SystemCustodian": "AA92645",
+    "PrimaryItContact": "C274063",
+    "Level1BusinessArea": "GIS",
+    "DataClassification": "Green",
+    "Hipaa": "No"
+  },
+  "Tags": {
+    "CostCenter": "100AAM6",
+    "CostCenterApprover": "C235637",
+    "SystemOwner": "AA92645",
+    "SystemCustodian": "AA92645",
+    "PrimaryItContact": "C274063",
+    "Level1BusinessArea": "GIS",
+    "DataClassification": "Green",
+    "Hipaa": "No"
+  },
+  "StackPolicy": {}
+}

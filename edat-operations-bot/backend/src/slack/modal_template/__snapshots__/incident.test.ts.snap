@@ -1,0 +1,476 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`build incident modal with input values 1`] = `
+"{
+  "type": "modal",
+  "title": {
+    "type": "plain_text",
+    "text": "Creating Incident Ticket"
+  },
+  "blocks": [
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Short Description"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "short_description",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Add a short description of the problem"
+        },
+        "initial_value": "This is my description"
+      },
+      "block_id": "short_description"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Impact"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "impact_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Choose the impact"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "High"
+            },
+            "value": "1"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Medium"
+            },
+            "value": "2"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Low"
+            },
+            "value": "3"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "Medium"
+          },
+          "value": "2"
+        }
+      },
+      "block_id": "impact",
+      "hint": {
+        "type": "plain_text",
+        "text": "Effect on business processes (# of resources impacted)"
+      }
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Urgency"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "urgency_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Choose the urgency"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "High"
+            },
+            "value": "1"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Medium"
+            },
+            "value": "2"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Low"
+            },
+            "value": "3"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "High"
+          },
+          "value": "1"
+        }
+      },
+      "block_id": "urgency",
+      "hint": {
+        "type": "plain_text",
+        "text": "Timing before issue has significant impact on business processes"
+      }
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Assignment Group"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "assignment_group_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a group"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "OTHER-EDAT-SUPPORT"
+            },
+            "value": "OTHER-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "AWS-EDAT-SUPPORT"
+            },
+            "value": "AWS-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "CONTENTFUL-EDAT-SUPPORT"
+            },
+            "value": "CONTENTFUL-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "GITHUB-EDAT-SUPPORT"
+            },
+            "value": "GITHUB-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "HEROKU-EDAT-SUPPORT"
+            },
+            "value": "HEROKU-EDAT-SUPPORT"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "AWS-EDAT-SUPPORT"
+          },
+          "value": "AWS-EDAT-SUPPORT"
+        }
+      },
+      "block_id": "assignment_group"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Description"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "full_description",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Add a longer description of the problem"
+        },
+        "multiline": true
+      },
+      "block_id": "full_description"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Select a chat or channel where you send the ticket link"
+      },
+      "element": {
+        "type": "conversations_select",
+        "action_id": "conversation_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a conversation"
+        },
+        "default_to_current_conversation": true,
+        "response_url_enabled": true
+      },
+      "block_id": "conversations",
+      "optional": true
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*NOTES:* Remember to attach the *relevant logs or screenshots* to the ticket after it has been created."
+      }
+    }
+  ],
+  "submit": {
+    "type": "plain_text",
+    "text": "Submit"
+  },
+  "private_metadata": "01234567891123456789212345678931",
+  "callback_id": "inc_modal"
+}"
+`;
+
+exports[`can build incident modal 1`] = `
+"{
+  "type": "modal",
+  "title": {
+    "type": "plain_text",
+    "text": "Creating Incident Ticket"
+  },
+  "blocks": [
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Short Description"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "short_description",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Add a short description of the problem"
+        }
+      },
+      "block_id": "short_description"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Impact"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "impact_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Choose the impact"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "High"
+            },
+            "value": "1"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Medium"
+            },
+            "value": "2"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Low"
+            },
+            "value": "3"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "Low"
+          },
+          "value": "3"
+        }
+      },
+      "block_id": "impact",
+      "hint": {
+        "type": "plain_text",
+        "text": "Effect on business processes (# of resources impacted)"
+      }
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Urgency"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "urgency_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Choose the urgency"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "High"
+            },
+            "value": "1"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Medium"
+            },
+            "value": "2"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Low"
+            },
+            "value": "3"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "Low"
+          },
+          "value": "3"
+        }
+      },
+      "block_id": "urgency",
+      "hint": {
+        "type": "plain_text",
+        "text": "Timing before issue has significant impact on business processes"
+      }
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Assignment Group"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "assignment_group_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a group"
+        },
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "OTHER-EDAT-SUPPORT"
+            },
+            "value": "OTHER-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "AWS-EDAT-SUPPORT"
+            },
+            "value": "AWS-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "CONTENTFUL-EDAT-SUPPORT"
+            },
+            "value": "CONTENTFUL-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "GITHUB-EDAT-SUPPORT"
+            },
+            "value": "GITHUB-EDAT-SUPPORT"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "HEROKU-EDAT-SUPPORT"
+            },
+            "value": "HEROKU-EDAT-SUPPORT"
+          }
+        ],
+        "initial_option": {
+          "text": {
+            "type": "plain_text",
+            "text": "OTHER-EDAT-SUPPORT"
+          },
+          "value": "OTHER-EDAT-SUPPORT"
+        }
+      },
+      "block_id": "assignment_group"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Description"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "full_description",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Add a longer description of the problem"
+        },
+        "multiline": true
+      },
+      "block_id": "full_description"
+    },
+    {
+      "type": "input",
+      "label": {
+        "type": "plain_text",
+        "text": "Select a chat or channel where you send the ticket link"
+      },
+      "element": {
+        "type": "conversations_select",
+        "action_id": "conversation_selection",
+        "placeholder": {
+          "type": "plain_text",
+          "text": "Select a conversation"
+        },
+        "default_to_current_conversation": true,
+        "response_url_enabled": true
+      },
+      "block_id": "conversations",
+      "optional": true
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*NOTES:* Remember to attach the *relevant logs or screenshots* to the ticket after it has been created."
+      }
+    }
+  ],
+  "submit": {
+    "type": "plain_text",
+    "text": "Submit"
+  },
+  "private_metadata": "01234567891123456789212345678931",
+  "callback_id": "inc_modal"
+}"
+`;

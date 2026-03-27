@@ -1,0 +1,55 @@
+{% set pageSection = 'exceptions' %}
+{% set pageTitle = 'Exceptions' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">Applications</li>
+  </ol>
+</nav>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Register Application</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There's a problem: {{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field}}: {{ item.error }}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="d-flex align-items-end">
+        <div class="mx-1">
+          <label for="name" class="form-label">Name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            class="form-control"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary mx-1">Register</button>
+      </div>
+    </form>
+  </div>
+{% endif %}
+
+{% if apps != undefined %}
+  <div class="mb-5">
+    <h2>Applications</h2>
+    <ul>
+    {% for app in apps %}
+      <li>
+        <a href="/applications/{{ app.name }}">{{ app.name }}</a>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% endblock body %}

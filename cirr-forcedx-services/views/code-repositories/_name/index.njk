@@ -1,0 +1,49 @@
+{% set pageSection = 'codeRepositories' %}
+{% set pageTitle = codeRepo.name + ' - Code Repositories' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/code-repositories">Code Repositories</a></li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ codeRepo.name }}
+    </li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link active" href="/code-repositories/{{ codeRepo.name }}">Information</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/workflow-executions">Workflow Executions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/deployments">Deployments</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+<div class="mb-3">
+  <dl>
+    <div>
+      <dt>Github Link</dt>
+      <dd>
+        <a href="https://github.com/{{ githubOrg }}/{{ codeRepo.name }}" target="_blank">
+          {{ githubOrg }}/{{ codeRepo.name }}
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt>App Prefix</dt>
+      <dd>{{ codeRepo.appPrefix }}</dd>
+    </div>
+  </dl>
+</div>
+{% endblock body %}

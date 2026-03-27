@@ -1,0 +1,36 @@
+{
+  "type": "message_action",
+  "token": "2mksCMV9XKYgXOmyfFaN1Zqw",
+  "action_ts": "1662580398.554541",
+  "team": { "id": "T4QSPCKDW", "domain": "elililly-sandbox" },
+  "user": {
+    "id": "U03EM9L7PFX",
+    "username": "gu_xiang",
+    "team_id": "T4QSPCKDW",
+    "name": "gu_xiang"
+  },
+  "channel": { "id": "C040Q6V20QJ", "name": "privategroup" },
+  "is_enterprise_install": false,
+  "enterprise": null,
+  "callback_id": "message_create_inc",
+  "trigger_id": "4035427699063.160907427472.cfa58aa528bc681f9bd22b5f3355d4a5",
+  "response_url": "https://hooks.slack.com/app/T4QSPCKDW/4073696634624/InH4pXlataJds5u2gu39CDVD",
+  "message_ts": "1662579808.247189",
+  "message": {
+    "client_msg_id": "1e35f273-520b-457e-a9a5-f348b6961326",
+    "type": "message",
+    "text": "test",
+    "user": "U03EM9L7PFX",
+    "ts": "1662579808.247189",
+    "team": "T4QSPCKDW",
+    "blocks": [
+      {
+        "type": "rich_text",
+        "block_id": "7idrT",
+        "elements": [
+          { "type": "rich_text_section", "elements": [{ "type": "text", "text": "test" }] }
+        ]
+      }
+    ]
+  }
+}

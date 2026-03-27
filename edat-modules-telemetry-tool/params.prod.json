@@ -1,0 +1,26 @@
+{
+  "Parameters": {
+    "DeployEnvironment": "prod",
+    "AppName": "REPO_NAME",
+    "CostCenter": "YOUR_COST_CENTER",
+    "CostCenterApprover": "YOUR_COST_CENTER_APPROVER",
+    "SystemOwner": "YOUR_SYSTEM_OWNER",
+    "SystemCustodian": "YOUR_SYSTEM_CUSTODIAN",
+    "PrimaryItContact": "YOUR_PRIMARY_IT_CONTACT",
+    "Level1BusinessArea": "YOUR_LEVEL1_BUSINESS_AREA",
+    "DataClassification": "Green",
+    "PrivateSubnets": "subnet-0123456789abcdef0,subnet-123456789abcdef01,REPLACE-THIS-LIST-WITH-YOUR-SUBNETS",
+    "Hipaa": "No"
+  },
+  "Tags": {
+    "CostCenter": "YOUR_COST_CENTER",
+    "CostCenterApprover": "YOUR_COST_CENTER_APPROVER",
+    "SystemOwner": "YOUR_SYSTEM_OWNER",
+    "SystemCustodian": "YOUR_SYSTEM_CUSTODIAN",
+    "PrimaryItContact": "YOUR_PRIMARY_IT_CONTACT",
+    "Level1BusinessArea": "YOUR_LEVEL1_BUSINESS_AREA",
+    "DataClassification": "Green",
+    "Hipaa": "No"
+  },
+  "StackPolicy": {}
+}

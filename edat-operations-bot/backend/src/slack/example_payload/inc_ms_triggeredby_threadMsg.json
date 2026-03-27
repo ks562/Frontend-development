@@ -1,0 +1,47 @@
+{
+  "type": "message_action",
+  "token": "2mksCMV9XKYgXOmyfFaN1Zqw",
+  "action_ts": "1663682593.139260",
+  "team": { "id": "T4QSPCKDW", "domain": "elililly-sandbox" },
+  "user": {
+    "id": "U03EM9L7PFX",
+    "username": "gu_xiang",
+    "team_id": "T4QSPCKDW",
+    "name": "gu_xiang"
+  },
+  "channel": { "id": "C040Q6V20QJ", "name": "privategroup" },
+  "is_enterprise_install": false,
+  "enterprise": null,
+  "callback_id": "message_create_inc",
+  "trigger_id": "4119391089409.160907427472.bcfa550cf5b993f6d71ab5625da3a169",
+  "response_url": "https://hooks.slack.com/app/T4QSPCKDW/4130464315008/SBlogGUiN500OH1hIBh22vXb",
+  "message_ts": "1663682405.178759",
+  "message": {
+    "client_msg_id": "0bbbe944-aca5-4404-bc0e-5e043f313588",
+    "type": "message",
+    "text": "some random words",
+    "user": "U03EM9L7PFX",
+    "ts": "1663682405.178759",
+    "team": "T4QSPCKDW",
+    "blocks": [
+      {
+        "type": "rich_text",
+        "block_id": "hLH",
+        "elements": [
+          {
+            "type": "rich_text_section",
+            "elements": [{ "type": "text", "text": "some random words" }]
+          }
+        ]
+      }
+    ],
+    "thread_ts": "1663682405.178759",
+    "reply_count": 1,
+    "reply_users_count": 1,
+    "latest_reply": "1663682586.402789",
+    "reply_users": ["U03EQ3632DR"],
+    "is_locked": false,
+    "subscribed": true,
+    "last_read": "1663682405.178759"
+  }
+}

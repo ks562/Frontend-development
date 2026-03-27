@@ -1,0 +1,27 @@
+{
+  "Parameters": {
+    "DeployEnvironment": "dev",
+    "AppName": "N/A",
+    "CostCenter": "C000000",
+    "CostCenterApprover": "C198353",
+    "SystemOwner": "L000082",
+    "SystemCustodian": "L000082",
+    "PrimaryItContact": "L000082",
+    "Level1BusinessArea": "Global Services",
+    "DataClassification": "Green",
+    "Hipaa": "Yes",
+    "ApplicationDomain": "",
+    "PublicHostedZoneId": "Z08732261V533K6L9CRKD"
+  },
+  "Tags": {
+    "CostCenter": "C000000",
+    "CostCenterApprover": "C198353",
+    "SystemOwner": "L000082",
+    "SystemCustodian": "L000082",
+    "PrimaryItContact": "L000082",
+    "Level1BusinessArea": "Global Services",
+    "DataClassification": "Green",
+    "Hipaa": "Yes"
+  },
+  "StackPolicy": {}
+}

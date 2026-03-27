@@ -1,0 +1,70 @@
+{% set pageSection = 'codeChecks' %}
+{% set pageTitle = 'Code Checks' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/metadata-types">Metadata Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/permissions">Permissions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/regex-template-types">Regex Template Types</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/regex-templates">Regex Templates</a>
+  </li>
+</ul>
+
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Register a Regex Template Type</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There is a problem:{{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field }}: {{ item.error}}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="name" class="form-label">Type</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            class="form-control">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" formAction="/regex-template-types" >Register</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if regexTemplateTypes !== undefined %}
+  <table class="table mb-5">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for regexTemplateType in regexTemplateTypes %}
+      <tr>
+        <td><a href="/regex-template-types/{{ regexTemplateType.id }}">{{ regexTemplateType.id }}</a></td>
+        <td>{{ regexTemplateType.name }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock body %}

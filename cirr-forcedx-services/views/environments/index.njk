@@ -1,0 +1,107 @@
+{% set pageSection = 'environments' %}
+{% set pageTitle = 'Environments' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">Salesforce Environments</li>
+  </ol>
+</nav>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+    <h2>Register Salesforce Environment</h2>
+    {% if error %}
+      <div class="alert alert-danger">
+        <p>There's a problem: {{ error.message }}</p>
+        <ul class="mb-0">
+        {% for item in error.context.errors %}
+          <li>{{ item.field}}: {{ item.error }}</li>
+        {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <form method="post">
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+          <label for="name" class="form-label">Name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            class="form-control"
+          />
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-8 col-lg-5">
+          <label for="loginUrl" class="form-label">Login URL</label>
+          <div class="input-group mb-3">
+            <span class="input-group-text">https://</span>
+            <input
+              id="loginUrl"
+              type="text"
+              name="loginUrl"
+              value="test"
+              class="form-control"
+            />
+            <span class="input-group-text">.salesforce.com</span>
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <input
+          id="isApprovalRequired"
+          type="checkbox"
+          name="isApprovalRequired"
+          class="form-check-input"
+        />
+        <label for="isApprovalRequired" class="form-check-label">
+          Deployment approval required
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if environments !== undefined %}
+  <div class="mb-5">
+    <h2>Salesforce Environments</h2>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th class="text-center">Approval Required</th>
+          <th class="text-center">Login</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for environment in environments %}
+        <tr>
+          <td>
+            <a href="/environments/{{ environment.name }}">
+              {{ environment.name }}
+            </a>
+          </td>
+          <td class="text-center">
+            {% if environment.isApprovalRequired %}
+              <i class="bi-check" role="img" aria-label="True"></i>
+            {% else %}
+              <span class="visually-hidden">False</span>
+            {% endif %}
+          </td>
+          <td class="text-center">
+            <a href="{{ environment.loginUrl }}" target="_blank">
+              <i class="bi-box-arrow-in-right" role="img" aria-label="Login"></i>
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

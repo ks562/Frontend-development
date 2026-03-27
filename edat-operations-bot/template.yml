@@ -1,0 +1,1438 @@
+%YAML 1.1
+---
+AWSTemplateFormatVersion: "2010-09-09"
+
+Description: >
+  cirr-forcedx-services
+
+Parameters:
+  # Allows selecting different values based on the environment being deployed to
+  DeployEnvironment:
+    Type: String
+    AllowedValues:
+      - dev
+      - qa
+      - prod
+  ServiceName:
+    Type: String
+    Description: The name of the ECS service.
+  CostCenter:
+    Type: String
+  CostCenterApprover:
+    Type: String
+  SystemOwner:
+    Type: String
+  SystemCustodian:
+    Type: String
+  PrimaryItContact:
+    Type: String
+  Level1BusinessArea:
+    Type: String
+  DataClassification:
+    Type: String
+    AllowedValues:
+      - "Green"
+      - "Yellow"
+      - "Orange"
+      - "Red"
+      - "TBD"
+  Hipaa:
+    Type: String
+    AllowedValues:
+      - "Yes"
+      - "No"
+      - "TBD"
+  PublicSubnets:
+    Type: CommaDelimitedList
+  PrivateSubnets:
+    Type: CommaDelimitedList
+  ContainerCpu:
+    Type: Number
+    Default: 1024
+    Description: How much CPU to give the container. 1024 is 1 CPU.
+  ContainerMemory:
+    Type: Number
+    Default: 2048
+    Description: How much memory in megabytes to give the container.
+  ContainerPort:
+    Type: Number
+    Default: 3000
+    Description: Which port to map from the task's container.
+  InitialTaskCount:
+    Type: Number
+    Default: 1
+    Description: How many tasks should the service initially start?
+  MaxTaskCount:
+    Type: Number
+    Default: 5
+    Description: "How many tasks should autoscaling scale out to at most?"
+  HealthCheckIntervalSeconds:
+    Type: Number
+    Default: 30
+    Description: The number of seconds between load balancer health checks on targets.
+  HealthCheckPath:
+    Type: String
+    Default: /api/healthcheck
+    Description: The path the load balancer should use to check target health.
+  CPUScalingPercentage:
+    Type: Number
+    Default: 50
+    Description: Scale out when CPU utilization reaches this percentage.
+  RequestsPerMinuteScaling:
+    Type: Number
+    Default: 1000
+    Description: Scale out/in as number of requests per minute goes above/below this value.
+  PostgresVersion:
+    Type: String
+    Default: "13"
+    Description: Postgres version to use
+  PostgresParameterGroupFamily:
+    Type: String
+    Default: postgres13
+    Description: RDS Parameter Group family for the version of Postgres being used
+  PostgresInstanceClass:
+    Type: String
+    Default: db.t3.micro
+    Description: Postgres instance class
+  PostgresStorage:
+    Type: String
+    Default: "20"
+    Description: Postgres storage size (min 20 GB)
+  RedisNodeType:
+    Type: String
+    Default: cache.t3.micro
+    Description: Instance size of Redis cache nodes
+  RedisVersion:
+    Type: String
+    Default: "6.x"
+    Description: Redis version to use
+  RedisNodeCount:
+    Type: Number
+    Default: 1
+    Description: Number of Redis instances per Elasticache shard
+  CloudFrontAccessPrefix:
+    Type: String
+    Default: PUBLIC
+    AllowedPattern: "[a-zA-Z0-9-]+"
+    ConstraintDescription: "must contain only alphanumerics and hyphens and cannot be empty"
+  CloudFrontPriceClass:
+    Type: String
+    Default: PriceClass_100
+    AllowedValues:
+      - PriceClass_100
+      - PriceClass_200
+      - PriceClass_All
+
+Mappings:
+  # For each allowed "DeployEnvironment" above different values are specified that can be used throughout the template
+  EnvironmentConfiguration:
+    dev:
+      ApiDomainName: api.ops-bot.dev.edat.lilly.com
+      DomainName: ops-bot.dev.edat.lilly.com
+      HostedZoneImport: PublicHostedZoneId-dev:edat:lilly:com
+      AzureAdScopes: "openid email profile api://39b64b04-e385-4232-a4e2-604367e2d849/.default"
+    qa:
+      ApiDomainName: api.ops-bot.qa.edat.lilly.com
+      DomainName: ops-bot.qa.edat.lilly.com
+      HostedZoneImport: PublicHostedZoneId-qa:edat:lilly:com
+      AzureAdScopes: "openid email profile api://39b64b04-e385-4232-a4e2-604367e2d849/.default"
+    prod:
+      ApiDomainName: api.ops-bot.edat.lilly.com
+      DomainName: ops-bot.edat.lilly.com
+      HostedZoneImport: PublicHostedZoneId-edat:lilly:com
+      AzureAdScopes: "openid email profile api://39b64b04-e385-4232-a4e2-604367e2d849/.default"
+
+Resources:
+  ### ECS
+
+  # ECS cluster which holds our web service and maintenance tasks
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Task definition for the cirr-forcedx-services web service
+  WebTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Ref ServiceName
+      Cpu: !Ref ContainerCpu
+      Memory: !Ref ContainerMemory
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      ContainerDefinitions:
+        - Name: !Ref ServiceName
+          Image: !Join
+            - ""
+            - - !Ref AWS::AccountId
+              - ".dkr.ecr."
+              - !Ref AWS::Region
+              - ".amazonaws.com/"
+              - Fn::ImportValue: !Sub ${AWS::StackName}-ECRRepositoryName
+              - ":"
+              - IMAGE_TAG_PLACEHOLDER
+          PortMappings:
+            - ContainerPort: !Ref ContainerPort
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-create-group: "true"
+              awslogs-region: !Ref AWS::Region
+              awslogs-group: !Join
+                - ""
+                - - "/aws/ecs/"
+                  - !Ref Cluster
+              awslogs-stream-prefix: !Ref ServiceName
+          Environment:
+            - Name: NODE_ENV
+              Value: production
+            - Name: AWS_ENV
+              Value: !Ref DeployEnvironment
+            - Name: LOG_LEVEL
+              Value: "debug"
+            - Name: SERVICE_NAME
+              Value: !Ref ServiceName
+            - Name: DOMAIN_NAME
+              Value:
+                !FindInMap [
+                  EnvironmentConfiguration,
+                  !Ref DeployEnvironment,
+                  DomainName,
+                ]
+            # - Name: PORT
+            #   Value: '3000'
+            - Name: AZURE_AD_TENANT
+              Value: "18a59a81-eea8-4c30-948a-d8824cdc2580"
+            - Name: AZURE_AD_SCOPES
+              Value:
+                !FindInMap [
+                  EnvironmentConfiguration,
+                  !Ref DeployEnvironment,
+                  AzureAdScopes,
+                ]
+            - Name: MICROSOFT_GRAPH_TENANT
+              Value: "18a59a81-eea8-4c30-948a-d8824cdc2580"
+            # - Name: MICROSOFT_GRAPH_SCOPES
+            #   Value: 'https://graph.microsoft.com/.default'
+          Secrets:
+            - Name: DATABASE_URL
+              ValueFrom: !Ref PostgresConnectionString
+            - Name: AZURE_AD_CLIENT_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/AZURE_AD_CLIENT_ID
+            - Name: AZURE_AD_CLIENT_SECRET
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/AZURE_AD_CLIENT_SECRET
+            - Name: MICROSOFT_GRAPH_CLIENT_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/AZURE_AD_CLIENT_ID
+            - Name: MICROSOFT_GRAPH_CLIENT_SECRET
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/AZURE_AD_CLIENT_SECRET
+            - Name: REDIS_URL
+              ValueFrom: !Ref RedisConnectionString
+            - Name: SERVICENOW_BASE_URL
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SERVICENOW_BASE_URL
+            - Name: SERVICENOW_USERNAME
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SERVICENOW_USERNAME
+            - Name: SERVICENOW_PASSWORD
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SERVICENOW_PASSWORD
+            - Name: SERVICENOW_CLIENT_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SERVICENOW_CLIENT_ID
+            - Name: SERVICENOW_EDAT_CONSULTING_REQUEST_ITEM_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SERVICENOW_EDAT_CONSULTING_REQUEST_ITEM_ID
+            - Name: SERVICENOW_CLIENT_SECRET
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SERVICENOW_CLIENT_SECRET
+            - Name: SLACK_APP_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SLACK_APP_ID
+            - Name: SLACK_CLIENT_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SLACK_CLIENT_ID
+            - Name: SLACK_CLIENT_SECRET
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SLACK_CLIENT_SECRET
+            - Name: SLACK_SIGNING_SECRET
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SLACK_SIGNING_SECRET
+            - Name: SLACK_BOT_TOKEN
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/SLACK_BOT_TOKEN
+            - Name: YAMMER_BASE_URL
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/YAMMER_BASE_URL
+            - Name: YAMMER_ACCESS_TOKEN
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/YAMMER_ACCESS_TOKEN
+            - Name: YAMMER_TIMEOUT
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/YAMMER_TIMEOUT
+            - Name: YAMMER_CLIENT_ID
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/YAMMER_CLIENT_ID
+            - Name: YAMMER_CLIENT_SECRET
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/YAMMER_CLIENT_SECRET
+        - Name: xray-sidecar
+          Image: "elilillyco-lilly-docker.jfrog.io/amazon/aws-xray-daemon"
+          MemoryReservation: 256
+          PortMappings:
+            - ContainerPort: 2000
+              Protocol: udp
+      ExecutionRoleArn: !GetAtt ECSTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt ECSTaskRole.Arn
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # ECS service for the cirr-forcedx-services web service. This
+  # ensures that there are always at least the desired number
+  # of cirr-forcedx-services tasks running at all times.
+  WebService:
+    Type: AWS::ECS::Service
+    DependsOn: PublicLoadBalancerListenerHttps
+    Properties:
+      ServiceName: !Ref ServiceName
+      Cluster: !Ref Cluster
+      LaunchType: FARGATE
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+        MaximumPercent: 200
+        MinimumHealthyPercent: 75
+      DesiredCount: !Ref InitialTaskCount
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          SecurityGroups:
+            - !Ref WebServiceSecurityGroup
+          Subnets: !Ref PrivateSubnets
+      TaskDefinition: !Ref WebTaskDefinition
+      LoadBalancers:
+        - ContainerName: !Ref ServiceName
+          ContainerPort: !Ref ContainerPort
+          TargetGroupArn: !Ref TargetGroup
+      PropagateTags: "SERVICE"
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Task definition for running database schema migrations. This task
+  # is run as part of our deployment pipeline.
+  DbSchemaMigrationTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub ${ServiceName}-DB-Migrations
+      Cpu: !Ref ContainerCpu
+      Memory: !Ref ContainerMemory
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      ContainerDefinitions:
+        - Name: !Sub ${ServiceName}-DB-Migrations
+          Image: !Join
+            - ""
+            - - !Ref AWS::AccountId
+              - ".dkr.ecr."
+              - !Ref AWS::Region
+              - ".amazonaws.com/"
+              - Fn::ImportValue: !Sub ${AWS::StackName}-ECRRepositoryName
+              - ":"
+              - IMAGE_TAG_PLACEHOLDER
+          Command: ["npx", "knex", "migrate:latest"]
+          # The following can be used to clear and recreate the DB
+          # Command: ['sh', '-c', 'npx knex migrate:rollback --all; npx knex migrate:latest']
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-create-group: "true"
+              awslogs-region: !Ref AWS::Region
+              awslogs-group: !Join
+                - ""
+                - - "/aws/ecs/"
+                  - !Ref Cluster
+              awslogs-stream-prefix: !Sub ${ServiceName}-DB-Migrations
+          Environment:
+            - Name: NODE_ENV
+              Value: production
+          Secrets:
+            - Name: DATABASE_URL
+              ValueFrom: !Ref PostgresConnectionString
+      ExecutionRoleArn: !GetAtt ECSTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt ECSTaskRole.Arn
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  ### IAM
+
+  # IAM role used to launch ECS tasks
+  ECSTaskExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      PermissionsBoundary: !Sub arn:aws:iam::${AWS::AccountId}:policy/LZ-IAM-Boundary
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: [ecs-tasks.amazonaws.com]
+            Action: ["sts:AssumeRole"]
+      Path: /
+      Policies:
+        - PolicyName: AmazonECSTaskExecutionRolePolicy
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                  - ecr:*
+                Resource: "*"
+        - PolicyName: ReadParameterStoreAndSecretsManager
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:GetParameters
+                Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ServiceName}/*"
+              - Effect: Allow
+                Action:
+                  - secretsmanager:GetSecretValue
+                  - secretsmanager:DescribeSecret
+                Resource:
+                  - !Ref PostgresConnectionString
+                  - !Ref RedisConnectionString
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # IAM role assumed by ECS tasks running in our main cluster
+  ECSTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      PermissionsBoundary: !Sub arn:aws:iam::${AWS::AccountId}:policy/LZ-IAM-Boundary
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: [ecs-tasks.amazonaws.com]
+            Action: ["sts:AssumeRole"]
+      Policies:
+        - PolicyName: AmazonECSTaskExecutionRolePolicy
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action:
+                  - xray:PutTraceSegments
+                  - xray:PutTelemetryRecords
+                  - xray:GetSamplingRules
+                  - xray:GetSamplingTargets
+                  - xray:GetSamplingStatisticSummaries
+                Resource: "*"
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  ### Security Groups
+
+  # A security group for HTTP(S) traffic from the public internet
+  PublicSecurityGroup:
+    Type: Custom::LillySecurityGroup
+    Properties:
+      ServiceToken: !ImportValue RVM-LambdaARN
+      DefinitionName: PublicHttpAccess
+      VpcId: !ImportValue DefaultVPC
+      Tags:
+        ProjectName: !Ref ServiceName
+        SystemCustodian: !Ref SystemCustodian
+        SystemOwner: !Ref SystemOwner
+        PrimaryItContact: !Ref PrimaryItContact
+        CostCenter: !Ref CostCenter
+        CostCenterApprover: !Ref CostCenterApprover
+        Level1BusinessArea: !Ref Level1BusinessArea
+        DataClassification: !Ref DataClassification
+        Hipaa: !Ref Hipaa
+
+  # Security group for the containers in our main ECS cluster
+  WebServiceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Contains ECS tasks
+      VpcId: !ImportValue DefaultVPC
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Allow traffic from our public application load balancer (ALB) to
+  # our web service containers.
+  WebServiceSecurityGroupIngressFromPublicALB:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: Ingress from the public ALB to cirr-forcedx-services
+      GroupId: !Ref WebServiceSecurityGroup
+      IpProtocol: "-1"
+      SourceSecurityGroupId: !Ref PublicLoadBalancerSecurityGroup
+
+  # Allow the containers in our main ECS cluster to talk to each other
+  WebServiceSecurityGroupIngressFromSelf:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: Ingress from cirr-forcedx-services containers in the same security group
+      GroupId: !Ref WebServiceSecurityGroup
+      IpProtocol: "-1"
+      SourceSecurityGroupId: !Ref WebServiceSecurityGroup
+
+  # Security group for our public application load balancer (ALB)
+  PublicLoadBalancerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Access to the public facing load balancer
+      VpcId: !ImportValue DefaultVPC
+
+  # Allow ALBs to talk to each other
+  PublicLoadBalancerIngressFromSelf:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: Ingress from load balancers in the same security group
+      GroupId: !Ref PublicLoadBalancerSecurityGroup
+      IpProtocol: "-1"
+      SourceSecurityGroupId: !Ref PublicLoadBalancerSecurityGroup
+
+  ### DNS
+
+  ApiDnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      AliasTarget:
+        DNSName: !GetAtt PublicLoadBalancer.DNSName
+        HostedZoneId: !GetAtt PublicLoadBalancer.CanonicalHostedZoneID
+      HostedZoneId: !ImportValue
+        "Fn::FindInMap":
+          [EnvironmentConfiguration, !Ref DeployEnvironment, HostedZoneImport]
+      Name:
+        !FindInMap [
+          EnvironmentConfiguration,
+          !Ref DeployEnvironment,
+          ApiDomainName,
+        ]
+      Type: A
+
+  DnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      AliasTarget:
+        DNSName: !GetAtt CloudFrontDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+      HostedZoneId: !ImportValue
+        "Fn::FindInMap":
+          [EnvironmentConfiguration, !Ref DeployEnvironment, HostedZoneImport]
+      Name:
+        !FindInMap [
+          EnvironmentConfiguration,
+          !Ref DeployEnvironment,
+          DomainName,
+        ]
+      Type: A
+
+  ### Load Balancer
+
+  # Application load balancer (ALB) that distributes traffic to our
+  # ECS (web task) containers
+  PublicLoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Scheme: internet-facing
+      LoadBalancerAttributes:
+        - Key: idle_timeout.timeout_seconds
+          Value: "30"
+      # The load balancer is placed into the public subnets, so that
+      # traffic from the internet can reach the load balancer directly
+      # via the internet gateway
+      Subnets: !Ref PublicSubnets
+      SecurityGroups:
+        - !Ref PublicLoadBalancerSecurityGroup
+        - !GetAtt PublicSecurityGroup.GroupId
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Define the settings for our cirr-forcedx-service load balancing
+  # target.
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      HealthCheckIntervalSeconds: !Ref HealthCheckIntervalSeconds
+      HealthCheckPath: !Ref HealthCheckPath
+      HealthCheckProtocol: HTTP
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      TargetType: ip
+      Port: !Ref ContainerPort
+      Protocol: HTTP
+      VpcId: !ImportValue DefaultVPC
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Redirect incoming HTTP traffic to HTTPS
+  PublicLoadBalancerListenerHttp:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      DefaultActions:
+        - RedirectConfig:
+            Protocol: HTTPS
+            Port: "443"
+            StatusCode: HTTP_301
+          Type: redirect
+      LoadBalancerArn: !Ref PublicLoadBalancer
+      Port: 80
+      Protocol: HTTP
+
+  # Direct incoming HTTPS traffic to our target group
+  PublicLoadBalancerListenerHttps:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      Certificates:
+        - CertificateArn: !Ref LoadBalancerHttpsCertificate
+      DefaultActions:
+        - TargetGroupArn: !Ref TargetGroup
+          Type: forward
+      LoadBalancerArn: !Ref PublicLoadBalancer
+      Port: 443
+      Protocol: HTTPS
+
+  # Additional rules can be defined to direct traffic other places.
+  # This can be useful for things like a maintenance page.
+  # The example below is the same as the default action.
+  # LoadBalancerRuleHttps:
+  #   Type: AWS::ElasticLoadBalancingV2::ListenerRule
+  #   Properties:
+  #     Actions:
+  #       - TargetGroupArn: !Ref TargetGroup
+  #         Type: forward
+  #     Conditions:
+  #       - Field: path-pattern
+  #         Values: ['*']
+  #     ListenerArn: !Ref PublicLoadBalancerListenerHttps
+  #     Priority: 1
+
+  ### Certificates
+
+  LoadBalancerHttpsCertificate:
+    DependsOn:
+      - ApiDnsRecord
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName:
+        !FindInMap [
+          EnvironmentConfiguration,
+          !Ref DeployEnvironment,
+          ApiDomainName,
+        ]
+      DomainValidationOptions:
+        - DomainName:
+            !FindInMap [
+              EnvironmentConfiguration,
+              !Ref DeployEnvironment,
+              ApiDomainName,
+            ]
+          HostedZoneId: !ImportValue
+            "Fn::FindInMap":
+              [
+                EnvironmentConfiguration,
+                !Ref DeployEnvironment,
+                HostedZoneImport,
+              ]
+      ValidationMethod: DNS
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  CloudFrontHttpsCertificate:
+    Type: Custom::LillyAcmCertificate
+    Properties:
+      ServiceToken: !ImportValue RVM-LambdaARN
+      DomainName:
+        !FindInMap [
+          EnvironmentConfiguration,
+          !Ref DeployEnvironment,
+          DomainName,
+        ]
+      Validation:
+        HostedZoneId: !ImportValue
+          "Fn::FindInMap":
+            [EnvironmentConfiguration, !Ref DeployEnvironment, HostedZoneImport]
+      UsedWithCloudFront: true
+      Tags:
+        Environment: !Ref DeployEnvironment
+        ProjectName: !Ref ServiceName
+        CostCenter: !Ref CostCenter
+        CostCenterApprover: !Ref CostCenterApprover
+        SystemOwner: !Ref SystemOwner
+        SystemCustodian: !Ref SystemCustodian
+        PrimaryItContact: !Ref PrimaryItContact
+        Level1BusinessArea: !Ref Level1BusinessArea
+        DataClassification: !Ref DataClassification
+        Hipaa: !Ref Hipaa
+
+  ### Auto-scaling
+
+  # IAM role used to perform autoscaling actions
+  AutoScalingRole:
+    Type: AWS::IAM::Role
+    Properties:
+      PermissionsBoundary: !Sub arn:aws:iam::${AWS::AccountId}:policy/LZ-IAM-Boundary
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: [application-autoscaling.amazonaws.com]
+            Action:
+              - sts:AssumeRole
+      Policies:
+        - PolicyName: AutoScalingRolePolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - application-autoscaling:*
+                  - ecs:RunTask
+                  - ecs:UpdateService
+                  - ecs:DescribeServices
+                  - cloudwatch:PutMetricAlarm
+                  - cloudwatch:DescribeAlarms
+                  - cloudwatch:GetMetricStatistics
+                  - cloudwatch:SetAlarmState
+                  - cloudwatch:DeleteAlarms
+                Resource: "*"
+      Tags:
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Configures application auto-scaling for the cirr-forcedx-services service.
+  AutoScalingTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    DependsOn: WebService
+    Properties:
+      MaxCapacity: !Ref MaxTaskCount
+      MinCapacity: 0
+      ResourceId: !Join
+        - "/"
+        - - service
+          - !Ref Cluster
+          - !Ref ServiceName
+      RoleARN: !GetAtt AutoScalingRole.Arn
+      ScalableDimension: ecs:service:DesiredCount
+      ServiceNamespace: ecs
+
+  # Scale out and in based on a CPU usage target value
+  CPUAutoScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: CPUAutoScalingPolicy
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref AutoScalingTarget
+      TargetTrackingScalingPolicyConfiguration:
+        DisableScaleIn: False
+        TargetValue: !Ref CPUScalingPercentage
+        ScaleInCooldown: 300
+        ScaleOutCooldown: 60
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ECSServiceAverageCPUUtilization
+
+  # Scale out and in based on request volume
+  RequestsAutoScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: RequestsAutoScalingPolicy
+      PolicyType: StepScaling
+      ScalingTargetId: !Ref AutoScalingTarget
+      StepScalingPolicyConfiguration:
+        AdjustmentType: ChangeInCapacity
+        Cooldown: 60
+        MetricAggregationType: Average
+        StepAdjustments:
+          - MetricIntervalLowerBound: 0
+            ScalingAdjustment: 1
+          - MetricIntervalUpperBound: 0
+            ScalingAdjustment: -1
+
+  # Setup an alarm for request volume threshold
+  RequestsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      MetricName: !Sub ${ServiceName}RequestCountPerTarget
+      Namespace: AWS/ApplicationELB
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: !Ref RequestsPerMinuteScaling
+      AlarmActions:
+        - !Ref RequestsAutoScalingPolicy
+      OKActions:
+        - !Ref RequestsAutoScalingPolicy
+      Dimensions:
+        - Name: TargetGroup
+          Value: !GetAtt TargetGroup.TargetGroupFullName
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+
+  ### Postgres
+
+  # Create a single Postgres instance to use for our application.
+  # This can be changed to a cluster if we need read replicas in the
+  # future. However, make sure to properly plan the data migration
+  # before doing so.
+  Postgres:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      AllocatedStorage: !Ref PostgresStorage
+      StorageType: gp2
+      AutoMinorVersionUpgrade: true
+      DBInstanceClass: !Ref PostgresInstanceClass
+      DBParameterGroupName: !Ref PostgresInstanceParameterGroup
+      Engine: postgres
+      EngineVersion: !Ref PostgresVersion
+      MasterUsername: !Join
+        - ""
+        - - "{{resolve:secretsmanager:"
+          - !Ref PostgresCredentials
+          - ":SecretString:username}}"
+      MasterUserPassword: !Join
+        - ""
+        - - "{{resolve:secretsmanager:"
+          - !Ref PostgresCredentials
+          - ":SecretString:password}}"
+      PubliclyAccessible: false
+      DBSubnetGroupName: !Ref PostgresSubnet
+      StorageEncrypted: true
+      VPCSecurityGroups:
+        - !Ref PostgresInstanceSecurityGroup
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # This resource is used to configure settings beyond the defaults.
+  # The default settings can be found in the AWS Console under the
+  # default paramter group.
+  PostgresInstanceParameterGroup:
+    Type: AWS::RDS::DBParameterGroup
+    Properties:
+      Description: !Sub "RDS Postgres parameter group for ${ServiceName}"
+      Family: !Ref PostgresParameterGroupFamily
+      Parameters:
+        rds.force_ssl: 1
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Add our postgres instance to the private subnets, because we do
+  # not want connections from the public internet.
+  PostgresSubnet:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Add Postgres to private subnets
+      SubnetIds: !Ref PrivateSubnets
+
+  # Security group for our Postgres instance(s)
+  PostgresInstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for the Postgres instance
+      VpcId: !ImportValue DefaultVPC
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Master credentials for our Postgres database
+  PostgresCredentials:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Postgres master user password
+      GenerateSecretString:
+        SecretStringTemplate: '{"username": "postgres"}'
+        GenerateStringKey: "password"
+        ExcludePunctuation: true
+        PasswordLength: 128
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Also store the Postgres master credentials in the connection string
+  # format.
+  PostgresConnectionString:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Postgres connection string for DATABASE_URL env var
+      SecretString: !Join
+        - ""
+        - - "postgres://"
+          - !Sub "{{resolve:secretsmanager:${PostgresCredentials}:SecretString:username}}"
+          - ":"
+          - !Sub "{{resolve:secretsmanager:${PostgresCredentials}:SecretString:password}}"
+          - !Sub "@${Postgres.Endpoint.Address}:${Postgres.Endpoint.Port}/postgres"
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  # Attach master credentials to our Postgres instance
+  PostgresInstanceSecretAttachment:
+    Type: AWS::SecretsManager::SecretTargetAttachment
+    Properties:
+      SecretId: !Ref PostgresCredentials
+      TargetId: !Ref Postgres
+      TargetType: AWS::RDS::DBInstance
+
+  # Allow containers in our main ECS cluster to connect to our Postgres
+  # instance(s)
+  PostgresIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: Ingress from WebServiceSecurityGroup to Postgres instance
+      IpProtocol: tcp
+      FromPort: !GetAtt Postgres.Endpoint.Port
+      ToPort: !GetAtt Postgres.Endpoint.Port
+      SourceSecurityGroupId: !GetAtt WebServiceSecurityGroup.GroupId
+      GroupId: !GetAtt PostgresInstanceSecurityGroup.GroupId
+
+  ### Redis
+
+  Redis:
+    Type: AWS::ElastiCache::ReplicationGroup
+    Properties:
+      AtRestEncryptionEnabled: true
+      AutomaticFailoverEnabled: true
+      AutoMinorVersionUpgrade: true
+      CacheNodeType: !Ref RedisNodeType
+      CacheSubnetGroupName: !Ref RedisSubnet
+      Engine: redis
+      EngineVersion: !Ref RedisVersion
+      PreferredMaintenanceWindow: "sat:05:00-sat:09:00"
+      ReplicasPerNodeGroup: !Ref RedisNodeCount
+      ReplicationGroupDescription: !Sub "Redis for ${AWS::StackName}"
+      SecurityGroupIds:
+        - !GetAtt RedisInstanceSecurityGroup.GroupId
+      SnapshotRetentionLimit: 0
+      SnapshotWindow: "00:00-04:00"
+      TransitEncryptionEnabled: true
+      UserGroupIds:
+        - !Ref RedisUserGroup
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  RedisUserGroup:
+    Type: AWS::ElastiCache::UserGroup
+    Properties:
+      Engine: redis
+      UserGroupId: !Sub "${ServiceName}-default-group"
+      UserIds:
+        # Must at least have "default" user
+        - !Ref RedisDefaultUser
+
+  RedisDefaultUser:
+    Type: AWS::ElastiCache::User
+    Properties:
+      AccessString: "on ~* +@all"
+      Engine: redis
+      NoPasswordRequired: false
+      Passwords:
+        - !Sub "{{resolve:secretsmanager:${RedisCredentials}:SecretString:password}}"
+      UserId: !Sub "${ServiceName}-default"
+      UserName: !Sub "{{resolve:secretsmanager:${RedisCredentials}:SecretString:username}}"
+
+  RedisCredentials:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Redis admin password
+      GenerateSecretString:
+        SecretStringTemplate: '{"username": "default"}'
+        GenerateStringKey: "password"
+        ExcludePunctuation: true
+        PasswordLength: 128
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  RedisConnectionString:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Redis connection string for REDIS_URL env var
+      SecretString: !Sub
+        - "rediss://${username}:${password}@${host}:${port}"
+        - username: !Sub "{{resolve:secretsmanager:${RedisCredentials}:SecretString:username}}"
+          password: !Sub "{{resolve:secretsmanager:${RedisCredentials}:SecretString:password}}"
+          host: !GetAtt Redis.PrimaryEndPoint.Address
+          port: !GetAtt Redis.PrimaryEndPoint.Port
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  RedisSubnet:
+    Type: AWS::ElastiCache::SubnetGroup
+    Properties:
+      Description: Private subnet group for Redis instances
+      SubnetIds: !Ref PrivateSubnets
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  RedisInstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for the Redis instances
+      VpcId: !ImportValue DefaultVPC
+      Tags:
+        - Key: ProjectName
+          Value: !Ref ServiceName
+        - Key: Environment
+          Value: !Ref DeployEnvironment
+        - Key: CostCenter
+          Value: !Ref CostCenter
+        - Key: CostCenterApprover
+          Value: !Ref CostCenterApprover
+        - Key: SystemOwner
+          Value: !Ref SystemOwner
+        - Key: SystemCustodian
+          Value: !Ref SystemCustodian
+        - Key: PrimaryItContact
+          Value: !Ref PrimaryItContact
+        - Key: Level1BusinessArea
+          Value: !Ref Level1BusinessArea
+        - Key: DataClassification
+          Value: !Ref DataClassification
+        - Key: Hipaa
+          Value: !Ref Hipaa
+
+  RedisIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      Description: Ingress from WebServiceSecurityGroup to Redis instances
+      IpProtocol: tcp
+      FromPort: !GetAtt Redis.PrimaryEndPoint.Port
+      ToPort: !GetAtt Redis.PrimaryEndPoint.Port
+      SourceSecurityGroupId: !GetAtt WebServiceSecurityGroup.GroupId
+      GroupId: !GetAtt RedisInstanceSecurityGroup.GroupId
+
+  ### Frontend
+
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Aliases:
+          - !FindInMap [
+              EnvironmentConfiguration,
+              !Ref DeployEnvironment,
+              DomainName,
+            ]
+        DefaultCacheBehavior:
+          Compress: true
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          ForwardedValues:
+            QueryString: false
+          ViewerProtocolPolicy: redirect-to-https
+          TargetOriginId: S3WebsiteOrigin
+        CustomErrorResponses:
+          # Route paths that are not in S3 bucket to the React router
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+        DefaultRootObject: index.html
+        Enabled: true
+        Origins:
+          - DomainName: !Sub
+              - "${BucketName}.s3.amazonaws.com"
+              - { BucketName: !Ref FrontendBucket }
+            Id: S3WebsiteOrigin
+            OriginPath: !Join
+              - ""
+              - - /
+                - !Ref CloudFrontAccessPrefix
+            S3OriginConfig:
+              OriginAccessIdentity: !Join
+                - ""
+                - - origin-access-identity/cloudfront/
+                  - !Ref CloudFrontAccessIdentity
+        PriceClass: !Ref CloudFrontPriceClass
+        ViewerCertificate:
+          AcmCertificateArn: !Ref CloudFrontHttpsCertificate
+          MinimumProtocolVersion: TLSv1.2_2019
+          SslSupportMethod: sni-only
+
+  CloudFrontAccessIdentity:
+    Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+    Properties:
+      CloudFrontOriginAccessIdentityConfig:
+        Comment: !Sub "${ServiceName} CloudFront Origin Identity"
+
+  FrontendBucket:
+    Type: Custom::LillyBucketBuilder
+    Properties:
+      ServiceToken: !ImportValue RVM-LambdaARN
+      BucketNamePrefix: !Ref ServiceName
+      BucketAccess:
+        ReadWriteAccess:
+          "*":
+            - Fn::ImportValue: !Sub "${AWS::StackName}-CodeBuildRoleArn"
+            - Fn::ImportValue: !Sub "${AWS::StackName}-CloudFormationRoleArn"
+        PermissionScopes:
+          Account: false
+      CloudFrontAccess:
+        CanonicalUser: !GetAtt "CloudFrontAccessIdentity.S3CanonicalUserId"
+        Prefix: !Ref CloudFrontAccessPrefix
+      BucketConfiguration:
+        EmptyBucketOnDelete: true
+      Tags:
+        CostCenter: !Ref CostCenter
+        CostCenterApprover: !Ref CostCenterApprover
+        SystemOwner: !Ref SystemOwner
+        SystemCustodian: !Ref SystemCustodian
+        PrimaryItContact: !Ref PrimaryItContact
+        Level1BusinessArea: !Ref Level1BusinessArea
+        DataClassification: !Ref DataClassification
+        Hipaa: !Ref Hipaa
+
+Outputs:
+  ApiDomainName:
+    Value:
+      !FindInMap [
+        EnvironmentConfiguration,
+        !Ref DeployEnvironment,
+        ApiDomainName,
+      ]
+  DomainName:
+    Value:
+      !FindInMap [EnvironmentConfiguration, !Ref DeployEnvironment, DomainName]
+  ClusterName:
+    Value: !Ref Cluster
+  ServiceName:
+    Value: !Ref WebService
+  ImageTag:
+    Value: IMAGE_TAG_PLACEHOLDER
+  LoadBalancer:
+    Value: !Ref PublicLoadBalancer
+  CloudFrontUrl:
+    Value: !Sub
+      - "https://${Domain}"
+      - { Domain: !GetAtt "CloudFrontDistribution.DomainName" }
+  CloudFrontId:
+    Value: !Ref CloudFrontDistribution
+  FrontendBucket:
+    Description: Location to put SPA static files
+    Value: !Join
+      - ""
+      - - !Ref FrontendBucket
+        - "/"
+        - !Ref CloudFrontAccessPrefix

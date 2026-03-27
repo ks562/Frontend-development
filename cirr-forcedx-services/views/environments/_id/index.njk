@@ -1,0 +1,92 @@
+{% set pageSection = 'environments' %}
+{% set pageTitle = environment.name + ' - Environments' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/environments">Salesforce Environments</a></li>
+    <li class="breadcrumb-item active" aria-current="page">
+      {{ environment.name }}
+    </li>
+  </ol>
+</nav>
+
+<div class="mb-5">
+  {% if error %}
+    <div class="alert alert-danger">
+      <p>There's a problem: {{ error.message }}</p>
+      <ul class="mb-0">
+      {% for item in error.context.errors %}
+        <li>{{ item.field}}: {{ item.error }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post">
+    <div class="row mb-3">
+      <div class="col-md-6 col-lg-4">
+        <label for="name" class="form-label fw-bold">Name</label>
+        <div id="name">{{ environment.name }}</div>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-8 col-lg-5">
+        <label for="loginUrl" class="form-label fw-bold">Login URL</label>
+      {% if user.isAdmin and editMode %}
+        <input
+          id="loginUrl"
+          type="text"
+          name="loginUrl"
+          value="{{ environment.loginUrl }}"
+          class="form-control"
+        />
+      {% else %}
+        <div id="loginUrl">
+          <a href="{{ environment.loginUrl }}" target="_blank">
+            {{ environment.loginUrl }}
+          </a>
+        </div>
+      {% endif %}
+      </div>
+    </div>
+    <div class="mb-3">
+      <input
+        id="isApprovalRequired"
+        type="checkbox"
+        name="isApprovalRequired"
+        class="form-check-input"
+        {% if environment.isApprovalRequired %}
+          checked
+        {% endif %}
+        {% if not user.isAdmin or not editMode %}
+          disabled
+        {% endif %}
+      />
+      <label for="isApprovalRequired" class="form-check-label">
+        Deployment approval required
+      </label>
+    </div>
+    {% if user.isAdmin and editMode %}
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="?edit=false" class="btn btn-outline-secondary">Cancel</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if user.isAdmin %}
+  <div class="mb-5">
+  {% if editMode %}
+    <form method="post" action="/environments/{{ environment.name }}/delete">
+      <button type="submit" class="btn btn-danger">Unregister</button>
+    </form>
+  {% else %}
+    <a href="?edit=true" class="btn btn-secondary">Edit</a>
+    <a href="/environments/{{ environment.name }}/connected-app" class="btn btn-outline-secondary">Manage Connected App</a>
+  {% endif %}
+  </div>
+{% endif %}
+
+
+{% endblock %}

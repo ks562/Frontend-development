@@ -1,0 +1,1706 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`/edat-inc Slash Command receiving the valid /edat-inc command triggers an opening modal  1`] = `
+{
+  "blocks": [
+    {
+      "block_id": "short_description",
+      "element": {
+        "action_id": "short_description",
+        "initial_value": "FooBar is down",
+        "placeholder": {
+          "text": "Add a short description of the problem",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Short Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "impact",
+      "element": {
+        "action_id": "impact_selection",
+        "initial_option": {
+          "text": {
+            "text": "Low",
+            "type": "plain_text",
+          },
+          "value": "3",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "High",
+              "type": "plain_text",
+            },
+            "value": "1",
+          },
+          {
+            "text": {
+              "text": "Medium",
+              "type": "plain_text",
+            },
+            "value": "2",
+          },
+          {
+            "text": {
+              "text": "Low",
+              "type": "plain_text",
+            },
+            "value": "3",
+          },
+        ],
+        "placeholder": {
+          "text": "Choose the impact",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "hint": {
+        "text": "Effect on business processes (# of resources impacted)",
+        "type": "plain_text",
+      },
+      "label": {
+        "text": "Impact",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "urgency",
+      "element": {
+        "action_id": "urgency_selection",
+        "initial_option": {
+          "text": {
+            "text": "Low",
+            "type": "plain_text",
+          },
+          "value": "3",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "High",
+              "type": "plain_text",
+            },
+            "value": "1",
+          },
+          {
+            "text": {
+              "text": "Medium",
+              "type": "plain_text",
+            },
+            "value": "2",
+          },
+          {
+            "text": {
+              "text": "Low",
+              "type": "plain_text",
+            },
+            "value": "3",
+          },
+        ],
+        "placeholder": {
+          "text": "Choose the urgency",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "hint": {
+        "text": "Timing before issue has significant impact on business processes",
+        "type": "plain_text",
+      },
+      "label": {
+        "text": "Urgency",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "assignment_group",
+      "element": {
+        "action_id": "assignment_group_selection",
+        "initial_option": {
+          "text": {
+            "text": "OTHER-EDAT-SUPPORT",
+            "type": "plain_text",
+          },
+          "value": "OTHER-EDAT-SUPPORT",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "OTHER-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "OTHER-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "AWS-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "AWS-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "CONTENTFUL-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "CONTENTFUL-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "GITHUB-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "GITHUB-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "HEROKU-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "HEROKU-EDAT-SUPPORT",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a group",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Assignment Group",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "full_description",
+      "element": {
+        "action_id": "full_description",
+        "multiline": true,
+        "placeholder": {
+          "text": "Add a longer description of the problem",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "conversations",
+      "element": {
+        "action_id": "conversation_selection",
+        "default_to_current_conversation": true,
+        "placeholder": {
+          "text": "Select a conversation",
+          "type": "plain_text",
+        },
+        "response_url_enabled": true,
+        "type": "conversations_select",
+      },
+      "label": {
+        "text": "Select a chat or channel where you send the ticket link",
+        "type": "plain_text",
+      },
+      "optional": true,
+      "type": "input",
+    },
+    {
+      "text": {
+        "text": "*NOTES:* Remember to attach the *relevant logs or screenshots* to the ticket after it has been created.",
+        "type": "mrkdwn",
+      },
+      "type": "section",
+    },
+  ],
+  "callback_id": "inc_modal",
+  "private_metadata": "",
+  "submit": {
+    "text": "Submit",
+    "type": "plain_text",
+  },
+  "title": {
+    "text": "Creating Incident Ticket",
+    "type": "plain_text",
+  },
+  "type": "modal",
+}
+`;
+
+exports[`/edat-ritm Slash Command receiving the valid /edat-ritm command triggers an opening modal  1`] = `
+{
+  "blocks": [
+    {
+      "block_id": "platform_tool",
+      "element": {
+        "action_id": "platform_tool_selection",
+        "initial_option": {
+          "text": {
+            "text": "--None--",
+            "type": "plain_text",
+          },
+          "value": "--None--",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "--None--",
+              "type": "plain_text",
+            },
+            "value": "--None--",
+          },
+          {
+            "text": {
+              "text": "Appium",
+              "type": "plain_text",
+            },
+            "value": "Appium",
+          },
+          {
+            "text": {
+              "text": "Artifactory",
+              "type": "plain_text",
+            },
+            "value": "Artifactory",
+          },
+          {
+            "text": {
+              "text": "AWS Tools",
+              "type": "plain_text",
+            },
+            "value": "AWS Tools",
+          },
+          {
+            "text": {
+              "text": "Confluence",
+              "type": "plain_text",
+            },
+            "value": "Confluence",
+          },
+          {
+            "text": {
+              "text": "Contentful",
+              "type": "plain_text",
+            },
+            "value": "Contentful",
+          },
+          {
+            "text": {
+              "text": "EverBridge",
+              "type": "plain_text",
+            },
+            "value": "EverBridge",
+          },
+          {
+            "text": {
+              "text": "Force.com",
+              "type": "plain_text",
+            },
+            "value": "Force.com",
+          },
+          {
+            "text": {
+              "text": "Github",
+              "type": "plain_text",
+            },
+            "value": "Github",
+          },
+          {
+            "text": {
+              "text": "Heroku",
+              "type": "plain_text",
+            },
+            "value": "Heroku",
+          },
+          {
+            "text": {
+              "text": "HPE ALM",
+              "type": "plain_text",
+            },
+            "value": "HPE ALM",
+          },
+          {
+            "text": {
+              "text": "Jenkins/CloudBees",
+              "type": "plain_text",
+            },
+            "value": "Jenkins/CloudBees",
+          },
+          {
+            "text": {
+              "text": "Jira Software",
+              "type": "plain_text",
+            },
+            "value": "Jira Software",
+          },
+          {
+            "text": {
+              "text": "LucidChart",
+              "type": "plain_text",
+            },
+            "value": "LucidChart",
+          },
+          {
+            "text": {
+              "text": "ProChain",
+              "type": "plain_text",
+            },
+            "value": "ProChain",
+          },
+          {
+            "text": {
+              "text": "RoadMunk",
+              "type": "plain_text",
+            },
+            "value": "RoadMunk",
+          },
+          {
+            "text": {
+              "text": "Sauce Labs",
+              "type": "plain_text",
+            },
+            "value": "Sauce Labs",
+          },
+          {
+            "text": {
+              "text": "Selenium",
+              "type": "plain_text",
+            },
+            "value": "Selenium",
+          },
+          {
+            "text": {
+              "text": "Slack",
+              "type": "plain_text",
+            },
+            "value": "Slack",
+          },
+          {
+            "text": {
+              "text": "Synk",
+              "type": "plain_text",
+            },
+            "value": "Synk",
+          },
+          {
+            "text": {
+              "text": "Other",
+              "type": "plain_text",
+            },
+            "value": "Other",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a playform or tool",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Specify the platform or tool",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "request_type",
+      "element": {
+        "action_id": "request_type_selection",
+        "initial_option": {
+          "text": {
+            "text": "--None--",
+            "type": "plain_text",
+          },
+          "value": "--None--",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "--None--",
+              "type": "plain_text",
+            },
+            "value": "--None--",
+          },
+          {
+            "text": {
+              "text": "Audit",
+              "type": "plain_text",
+            },
+            "value": "Audit",
+          },
+          {
+            "text": {
+              "text": "Exception",
+              "type": "plain_text",
+            },
+            "value": "Exception",
+          },
+          {
+            "text": {
+              "text": "General Consultancy",
+              "type": "plain_text",
+            },
+            "value": "General Consultancy",
+          },
+          {
+            "text": {
+              "text": "How to",
+              "type": "plain_text",
+            },
+            "value": "How to",
+          },
+          {
+            "text": {
+              "text": "Information Required",
+              "type": "plain_text",
+            },
+            "value": "Information Required",
+          },
+          {
+            "text": {
+              "text": "New Project",
+              "type": "plain_text",
+            },
+            "value": "New Project",
+          },
+          {
+            "text": {
+              "text": "New Accelerator Request",
+              "type": "plain_text",
+            },
+            "value": "New Accelerator Request",
+          },
+          {
+            "text": {
+              "text": "Other",
+              "type": "plain_text",
+            },
+            "value": "Other",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a request type",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Specify the Request Type",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "short_description",
+      "element": {
+        "action_id": "short_description",
+        "initial_value": "FooBar is down",
+        "placeholder": {
+          "text": "Add a short description of the request",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Short Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "location",
+      "element": {
+        "action_id": "location",
+        "initial_value": "HOM WORKS AT HOME",
+        "placeholder": {
+          "text": "Delivery location",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Delivery location based on current records",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "conversations",
+      "element": {
+        "action_id": "conversation_selection",
+        "default_to_current_conversation": true,
+        "placeholder": {
+          "text": "Select a conversation",
+          "type": "plain_text",
+        },
+        "response_url_enabled": true,
+        "type": "conversations_select",
+      },
+      "label": {
+        "text": "Select a chat or channel where you send the ticket link",
+        "type": "plain_text",
+      },
+      "optional": true,
+      "type": "input",
+    },
+  ],
+  "callback_id": "ritm_modal",
+  "private_metadata": "",
+  "submit": {
+    "text": "Submit",
+    "type": "plain_text",
+  },
+  "title": {
+    "text": "Create a Requested Item",
+    "type": "plain_text",
+  },
+  "type": "modal",
+}
+`;
+
+exports[`global shortcut clicking the create INC global shortcut triggers an opening modal 1`] = `
+{
+  "blocks": [
+    {
+      "block_id": "short_description",
+      "element": {
+        "action_id": "short_description",
+        "placeholder": {
+          "text": "Add a short description of the problem",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Short Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "impact",
+      "element": {
+        "action_id": "impact_selection",
+        "initial_option": {
+          "text": {
+            "text": "Low",
+            "type": "plain_text",
+          },
+          "value": "3",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "High",
+              "type": "plain_text",
+            },
+            "value": "1",
+          },
+          {
+            "text": {
+              "text": "Medium",
+              "type": "plain_text",
+            },
+            "value": "2",
+          },
+          {
+            "text": {
+              "text": "Low",
+              "type": "plain_text",
+            },
+            "value": "3",
+          },
+        ],
+        "placeholder": {
+          "text": "Choose the impact",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "hint": {
+        "text": "Effect on business processes (# of resources impacted)",
+        "type": "plain_text",
+      },
+      "label": {
+        "text": "Impact",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "urgency",
+      "element": {
+        "action_id": "urgency_selection",
+        "initial_option": {
+          "text": {
+            "text": "Low",
+            "type": "plain_text",
+          },
+          "value": "3",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "High",
+              "type": "plain_text",
+            },
+            "value": "1",
+          },
+          {
+            "text": {
+              "text": "Medium",
+              "type": "plain_text",
+            },
+            "value": "2",
+          },
+          {
+            "text": {
+              "text": "Low",
+              "type": "plain_text",
+            },
+            "value": "3",
+          },
+        ],
+        "placeholder": {
+          "text": "Choose the urgency",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "hint": {
+        "text": "Timing before issue has significant impact on business processes",
+        "type": "plain_text",
+      },
+      "label": {
+        "text": "Urgency",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "assignment_group",
+      "element": {
+        "action_id": "assignment_group_selection",
+        "initial_option": {
+          "text": {
+            "text": "OTHER-EDAT-SUPPORT",
+            "type": "plain_text",
+          },
+          "value": "OTHER-EDAT-SUPPORT",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "OTHER-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "OTHER-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "AWS-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "AWS-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "CONTENTFUL-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "CONTENTFUL-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "GITHUB-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "GITHUB-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "HEROKU-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "HEROKU-EDAT-SUPPORT",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a group",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Assignment Group",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "full_description",
+      "element": {
+        "action_id": "full_description",
+        "multiline": true,
+        "placeholder": {
+          "text": "Add a longer description of the problem",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "conversations",
+      "element": {
+        "action_id": "conversation_selection",
+        "default_to_current_conversation": true,
+        "placeholder": {
+          "text": "Select a conversation",
+          "type": "plain_text",
+        },
+        "response_url_enabled": true,
+        "type": "conversations_select",
+      },
+      "label": {
+        "text": "Select a chat or channel where you send the ticket link",
+        "type": "plain_text",
+      },
+      "optional": true,
+      "type": "input",
+    },
+    {
+      "text": {
+        "text": "*NOTES:* Remember to attach the *relevant logs or screenshots* to the ticket after it has been created.",
+        "type": "mrkdwn",
+      },
+      "type": "section",
+    },
+  ],
+  "callback_id": "inc_modal",
+  "private_metadata": "",
+  "submit": {
+    "text": "Submit",
+    "type": "plain_text",
+  },
+  "title": {
+    "text": "Creating Incident Ticket",
+    "type": "plain_text",
+  },
+  "type": "modal",
+}
+`;
+
+exports[`global shortcut clicking the create RITM global shortcut triggers an opening modal 1`] = `
+{
+  "blocks": [
+    {
+      "block_id": "platform_tool",
+      "element": {
+        "action_id": "platform_tool_selection",
+        "initial_option": {
+          "text": {
+            "text": "--None--",
+            "type": "plain_text",
+          },
+          "value": "--None--",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "--None--",
+              "type": "plain_text",
+            },
+            "value": "--None--",
+          },
+          {
+            "text": {
+              "text": "Appium",
+              "type": "plain_text",
+            },
+            "value": "Appium",
+          },
+          {
+            "text": {
+              "text": "Artifactory",
+              "type": "plain_text",
+            },
+            "value": "Artifactory",
+          },
+          {
+            "text": {
+              "text": "AWS Tools",
+              "type": "plain_text",
+            },
+            "value": "AWS Tools",
+          },
+          {
+            "text": {
+              "text": "Confluence",
+              "type": "plain_text",
+            },
+            "value": "Confluence",
+          },
+          {
+            "text": {
+              "text": "Contentful",
+              "type": "plain_text",
+            },
+            "value": "Contentful",
+          },
+          {
+            "text": {
+              "text": "EverBridge",
+              "type": "plain_text",
+            },
+            "value": "EverBridge",
+          },
+          {
+            "text": {
+              "text": "Force.com",
+              "type": "plain_text",
+            },
+            "value": "Force.com",
+          },
+          {
+            "text": {
+              "text": "Github",
+              "type": "plain_text",
+            },
+            "value": "Github",
+          },
+          {
+            "text": {
+              "text": "Heroku",
+              "type": "plain_text",
+            },
+            "value": "Heroku",
+          },
+          {
+            "text": {
+              "text": "HPE ALM",
+              "type": "plain_text",
+            },
+            "value": "HPE ALM",
+          },
+          {
+            "text": {
+              "text": "Jenkins/CloudBees",
+              "type": "plain_text",
+            },
+            "value": "Jenkins/CloudBees",
+          },
+          {
+            "text": {
+              "text": "Jira Software",
+              "type": "plain_text",
+            },
+            "value": "Jira Software",
+          },
+          {
+            "text": {
+              "text": "LucidChart",
+              "type": "plain_text",
+            },
+            "value": "LucidChart",
+          },
+          {
+            "text": {
+              "text": "ProChain",
+              "type": "plain_text",
+            },
+            "value": "ProChain",
+          },
+          {
+            "text": {
+              "text": "RoadMunk",
+              "type": "plain_text",
+            },
+            "value": "RoadMunk",
+          },
+          {
+            "text": {
+              "text": "Sauce Labs",
+              "type": "plain_text",
+            },
+            "value": "Sauce Labs",
+          },
+          {
+            "text": {
+              "text": "Selenium",
+              "type": "plain_text",
+            },
+            "value": "Selenium",
+          },
+          {
+            "text": {
+              "text": "Slack",
+              "type": "plain_text",
+            },
+            "value": "Slack",
+          },
+          {
+            "text": {
+              "text": "Synk",
+              "type": "plain_text",
+            },
+            "value": "Synk",
+          },
+          {
+            "text": {
+              "text": "Other",
+              "type": "plain_text",
+            },
+            "value": "Other",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a playform or tool",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Specify the platform or tool",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "request_type",
+      "element": {
+        "action_id": "request_type_selection",
+        "initial_option": {
+          "text": {
+            "text": "--None--",
+            "type": "plain_text",
+          },
+          "value": "--None--",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "--None--",
+              "type": "plain_text",
+            },
+            "value": "--None--",
+          },
+          {
+            "text": {
+              "text": "Audit",
+              "type": "plain_text",
+            },
+            "value": "Audit",
+          },
+          {
+            "text": {
+              "text": "Exception",
+              "type": "plain_text",
+            },
+            "value": "Exception",
+          },
+          {
+            "text": {
+              "text": "General Consultancy",
+              "type": "plain_text",
+            },
+            "value": "General Consultancy",
+          },
+          {
+            "text": {
+              "text": "How to",
+              "type": "plain_text",
+            },
+            "value": "How to",
+          },
+          {
+            "text": {
+              "text": "Information Required",
+              "type": "plain_text",
+            },
+            "value": "Information Required",
+          },
+          {
+            "text": {
+              "text": "New Project",
+              "type": "plain_text",
+            },
+            "value": "New Project",
+          },
+          {
+            "text": {
+              "text": "New Accelerator Request",
+              "type": "plain_text",
+            },
+            "value": "New Accelerator Request",
+          },
+          {
+            "text": {
+              "text": "Other",
+              "type": "plain_text",
+            },
+            "value": "Other",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a request type",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Specify the Request Type",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "short_description",
+      "element": {
+        "action_id": "short_description",
+        "placeholder": {
+          "text": "Add a short description of the request",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Short Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "location",
+      "element": {
+        "action_id": "location",
+        "initial_value": "HOM WORKS AT HOME",
+        "placeholder": {
+          "text": "Delivery location",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Delivery location based on current records",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "conversations",
+      "element": {
+        "action_id": "conversation_selection",
+        "default_to_current_conversation": true,
+        "placeholder": {
+          "text": "Select a conversation",
+          "type": "plain_text",
+        },
+        "response_url_enabled": true,
+        "type": "conversations_select",
+      },
+      "label": {
+        "text": "Select a chat or channel where you send the ticket link",
+        "type": "plain_text",
+      },
+      "optional": true,
+      "type": "input",
+    },
+  ],
+  "callback_id": "ritm_modal",
+  "private_metadata": "",
+  "submit": {
+    "text": "Submit",
+    "type": "plain_text",
+  },
+  "title": {
+    "text": "Create a Requested Item",
+    "type": "plain_text",
+  },
+  "type": "modal",
+}
+`;
+
+exports[`message shortcut clicking the create RITM ticket message shortcut triggers an opening modal 1`] = `
+{
+  "blocks": [
+    {
+      "block_id": "platform_tool",
+      "element": {
+        "action_id": "platform_tool_selection",
+        "initial_option": {
+          "text": {
+            "text": "--None--",
+            "type": "plain_text",
+          },
+          "value": "--None--",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "--None--",
+              "type": "plain_text",
+            },
+            "value": "--None--",
+          },
+          {
+            "text": {
+              "text": "Appium",
+              "type": "plain_text",
+            },
+            "value": "Appium",
+          },
+          {
+            "text": {
+              "text": "Artifactory",
+              "type": "plain_text",
+            },
+            "value": "Artifactory",
+          },
+          {
+            "text": {
+              "text": "AWS Tools",
+              "type": "plain_text",
+            },
+            "value": "AWS Tools",
+          },
+          {
+            "text": {
+              "text": "Confluence",
+              "type": "plain_text",
+            },
+            "value": "Confluence",
+          },
+          {
+            "text": {
+              "text": "Contentful",
+              "type": "plain_text",
+            },
+            "value": "Contentful",
+          },
+          {
+            "text": {
+              "text": "EverBridge",
+              "type": "plain_text",
+            },
+            "value": "EverBridge",
+          },
+          {
+            "text": {
+              "text": "Force.com",
+              "type": "plain_text",
+            },
+            "value": "Force.com",
+          },
+          {
+            "text": {
+              "text": "Github",
+              "type": "plain_text",
+            },
+            "value": "Github",
+          },
+          {
+            "text": {
+              "text": "Heroku",
+              "type": "plain_text",
+            },
+            "value": "Heroku",
+          },
+          {
+            "text": {
+              "text": "HPE ALM",
+              "type": "plain_text",
+            },
+            "value": "HPE ALM",
+          },
+          {
+            "text": {
+              "text": "Jenkins/CloudBees",
+              "type": "plain_text",
+            },
+            "value": "Jenkins/CloudBees",
+          },
+          {
+            "text": {
+              "text": "Jira Software",
+              "type": "plain_text",
+            },
+            "value": "Jira Software",
+          },
+          {
+            "text": {
+              "text": "LucidChart",
+              "type": "plain_text",
+            },
+            "value": "LucidChart",
+          },
+          {
+            "text": {
+              "text": "ProChain",
+              "type": "plain_text",
+            },
+            "value": "ProChain",
+          },
+          {
+            "text": {
+              "text": "RoadMunk",
+              "type": "plain_text",
+            },
+            "value": "RoadMunk",
+          },
+          {
+            "text": {
+              "text": "Sauce Labs",
+              "type": "plain_text",
+            },
+            "value": "Sauce Labs",
+          },
+          {
+            "text": {
+              "text": "Selenium",
+              "type": "plain_text",
+            },
+            "value": "Selenium",
+          },
+          {
+            "text": {
+              "text": "Slack",
+              "type": "plain_text",
+            },
+            "value": "Slack",
+          },
+          {
+            "text": {
+              "text": "Synk",
+              "type": "plain_text",
+            },
+            "value": "Synk",
+          },
+          {
+            "text": {
+              "text": "Other",
+              "type": "plain_text",
+            },
+            "value": "Other",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a playform or tool",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Specify the platform or tool",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "request_type",
+      "element": {
+        "action_id": "request_type_selection",
+        "initial_option": {
+          "text": {
+            "text": "--None--",
+            "type": "plain_text",
+          },
+          "value": "--None--",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "--None--",
+              "type": "plain_text",
+            },
+            "value": "--None--",
+          },
+          {
+            "text": {
+              "text": "Audit",
+              "type": "plain_text",
+            },
+            "value": "Audit",
+          },
+          {
+            "text": {
+              "text": "Exception",
+              "type": "plain_text",
+            },
+            "value": "Exception",
+          },
+          {
+            "text": {
+              "text": "General Consultancy",
+              "type": "plain_text",
+            },
+            "value": "General Consultancy",
+          },
+          {
+            "text": {
+              "text": "How to",
+              "type": "plain_text",
+            },
+            "value": "How to",
+          },
+          {
+            "text": {
+              "text": "Information Required",
+              "type": "plain_text",
+            },
+            "value": "Information Required",
+          },
+          {
+            "text": {
+              "text": "New Project",
+              "type": "plain_text",
+            },
+            "value": "New Project",
+          },
+          {
+            "text": {
+              "text": "New Accelerator Request",
+              "type": "plain_text",
+            },
+            "value": "New Accelerator Request",
+          },
+          {
+            "text": {
+              "text": "Other",
+              "type": "plain_text",
+            },
+            "value": "Other",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a request type",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Specify the Request Type",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "short_description",
+      "element": {
+        "action_id": "short_description",
+        "initial_value": "some random test words in the message",
+        "placeholder": {
+          "text": "Add a short description of the request",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Short Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "location",
+      "element": {
+        "action_id": "location",
+        "initial_value": "HOM WORKS AT HOME",
+        "placeholder": {
+          "text": "Delivery location",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Delivery location based on current records",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "conversations",
+      "element": {
+        "action_id": "conversation_selection",
+        "default_to_current_conversation": true,
+        "placeholder": {
+          "text": "Select a conversation",
+          "type": "plain_text",
+        },
+        "response_url_enabled": true,
+        "type": "conversations_select",
+      },
+      "label": {
+        "text": "Select a chat or channel where you send the ticket link",
+        "type": "plain_text",
+      },
+      "optional": true,
+      "type": "input",
+    },
+  ],
+  "callback_id": "ritm_modal",
+  "private_metadata": "",
+  "submit": {
+    "text": "Submit",
+    "type": "plain_text",
+  },
+  "title": {
+    "text": "Create a Requested Item",
+    "type": "plain_text",
+  },
+  "type": "modal",
+}
+`;
+
+exports[`message shortcut clicking the create incident ticket message shortcut triggers an opening modal 1`] = `
+{
+  "blocks": [
+    {
+      "block_id": "short_description",
+      "element": {
+        "action_id": "short_description",
+        "initial_value": "some random test words in the message",
+        "placeholder": {
+          "text": "Add a short description of the problem",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Short Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "impact",
+      "element": {
+        "action_id": "impact_selection",
+        "initial_option": {
+          "text": {
+            "text": "Low",
+            "type": "plain_text",
+          },
+          "value": "3",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "High",
+              "type": "plain_text",
+            },
+            "value": "1",
+          },
+          {
+            "text": {
+              "text": "Medium",
+              "type": "plain_text",
+            },
+            "value": "2",
+          },
+          {
+            "text": {
+              "text": "Low",
+              "type": "plain_text",
+            },
+            "value": "3",
+          },
+        ],
+        "placeholder": {
+          "text": "Choose the impact",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "hint": {
+        "text": "Effect on business processes (# of resources impacted)",
+        "type": "plain_text",
+      },
+      "label": {
+        "text": "Impact",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "urgency",
+      "element": {
+        "action_id": "urgency_selection",
+        "initial_option": {
+          "text": {
+            "text": "Low",
+            "type": "plain_text",
+          },
+          "value": "3",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "High",
+              "type": "plain_text",
+            },
+            "value": "1",
+          },
+          {
+            "text": {
+              "text": "Medium",
+              "type": "plain_text",
+            },
+            "value": "2",
+          },
+          {
+            "text": {
+              "text": "Low",
+              "type": "plain_text",
+            },
+            "value": "3",
+          },
+        ],
+        "placeholder": {
+          "text": "Choose the urgency",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "hint": {
+        "text": "Timing before issue has significant impact on business processes",
+        "type": "plain_text",
+      },
+      "label": {
+        "text": "Urgency",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "assignment_group",
+      "element": {
+        "action_id": "assignment_group_selection",
+        "initial_option": {
+          "text": {
+            "text": "OTHER-EDAT-SUPPORT",
+            "type": "plain_text",
+          },
+          "value": "OTHER-EDAT-SUPPORT",
+        },
+        "options": [
+          {
+            "text": {
+              "text": "OTHER-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "OTHER-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "AWS-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "AWS-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "CONTENTFUL-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "CONTENTFUL-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "GITHUB-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "GITHUB-EDAT-SUPPORT",
+          },
+          {
+            "text": {
+              "text": "HEROKU-EDAT-SUPPORT",
+              "type": "plain_text",
+            },
+            "value": "HEROKU-EDAT-SUPPORT",
+          },
+        ],
+        "placeholder": {
+          "text": "Select a group",
+          "type": "plain_text",
+        },
+        "type": "static_select",
+      },
+      "label": {
+        "text": "Assignment Group",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "full_description",
+      "element": {
+        "action_id": "full_description",
+        "multiline": true,
+        "placeholder": {
+          "text": "Add a longer description of the problem",
+          "type": "plain_text",
+        },
+        "type": "plain_text_input",
+      },
+      "label": {
+        "text": "Description",
+        "type": "plain_text",
+      },
+      "type": "input",
+    },
+    {
+      "block_id": "conversations",
+      "element": {
+        "action_id": "conversation_selection",
+        "default_to_current_conversation": true,
+        "placeholder": {
+          "text": "Select a conversation",
+          "type": "plain_text",
+        },
+        "response_url_enabled": true,
+        "type": "conversations_select",
+      },
+      "label": {
+        "text": "Select a chat or channel where you send the ticket link",
+        "type": "plain_text",
+      },
+      "optional": true,
+      "type": "input",
+    },
+    {
+      "text": {
+        "text": "*NOTES:* Remember to attach the *relevant logs or screenshots* to the ticket after it has been created.",
+        "type": "mrkdwn",
+      },
+      "type": "section",
+    },
+  ],
+  "callback_id": "inc_modal",
+  "private_metadata": "",
+  "submit": {
+    "text": "Submit",
+    "type": "plain_text",
+  },
+  "title": {
+    "text": "Creating Incident Ticket",
+    "type": "plain_text",
+  },
+  "type": "modal",
+}
+`;

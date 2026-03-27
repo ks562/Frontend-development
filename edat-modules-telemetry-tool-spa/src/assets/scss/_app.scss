@@ -1,0 +1,7 @@
+// All variables/mixins/functions (loaded prior to LDS, so LDS inherits all variables)
+@import "variables";
+
+// LDS app entry point
+@import "~lilly-design-system/dist/scss/app";
+@import "components/loader";
+@import "components/statusStyles";

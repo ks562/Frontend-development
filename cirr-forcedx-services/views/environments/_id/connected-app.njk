@@ -1,0 +1,115 @@
+{% set pageSection = 'environments' %}
+{% set pageTitle = environment.name + ' - Environments' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="/environments">Salesforce Environments</a>
+    </li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a href="/environments/{{ environment.name }}">
+        {{ environment.name }}
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Connected App</li>
+  </ol>
+</nav>
+
+<div class="mb-5">
+  <h2>Set Connected App Credentials</h2>
+  <p>
+    The form below can be used to set or update the connected app credentials.
+    If you need to retrieve the credentials, use AWS Systems Manager Parameter Store.
+  </p>
+  {% if error %}
+    <div class="alert alert-danger">
+      <p>There's a problem: {{ error.message }}</p>
+      <ul class="mb-0">
+      {% for item in error.context.errors %}
+        <li>{{ item.field}}: {{ item.error }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post">
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input
+        id="username"
+        type="text"
+        name="username"
+        value="intadmin"
+        class="form-control"
+        style="max-width: 15rem;"
+        aria-describedby="usernameHelp"
+      />
+      <div id="usernameHelp" class="form-text">
+        Username of integration user. Do not include "@" and environment (e.g. intadmin instead of intadmin@gso1.lly.edatdev).
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="clientId" class="form-label">Consumer Key</label>
+      <input
+        id="clientId"
+        type="text"
+        name="clientId"
+        class="form-control"
+        style="max-width: 55rem;"
+        aria-describedby="clientIdHelp"
+      />
+      <div id="clientIdHelp" class="form-text">
+        Enter the app's consumer key a.k.a. OAuth client ID.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="clientSecret" class="form-label">Consumer Secret</label>
+      <input
+        id="clientSecret"
+        type="password"
+        name="clientSecret"
+        class="form-control"
+        style="max-width: 55rem;"
+        aria-describedby="clientSecretHelp"
+      />
+      <div id="clientSecretHelp" class="form-text">
+        Enter the app's consumer key a.k.a. OAuth client secret.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="certificate" class="form-label">Certificate</label>
+      <textarea
+        id="certificate"
+        name="certificate"
+        class="form-control font-monospace"
+        style="max-width: 45rem;"
+        rows="32"
+      ></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="key" class="form-label">Key</label>
+      <textarea
+        id="key"
+        name="key"
+        class="form-control font-monospace"
+        style="max-width: 45rem;"
+        rows="32"
+      ></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/environments/{{ environment.name }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+
+<div class="mb-5">
+  <h2>Approve Connected App</h2>
+  <p>
+    After setting the credentials using the form above, the integration user must approve the app.
+    Click the button below to complete this process.
+  </p>
+  <a href="/auth/salesforce/{{ environment.name }}/login" class="btn btn-primary">Approve Connected App</a>
+</div>
+
+{% endblock %}

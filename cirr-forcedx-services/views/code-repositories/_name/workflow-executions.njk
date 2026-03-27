@@ -1,0 +1,60 @@
+{% set pageSection = 'codeRepositories' %}
+{% set pageTitle = codeRepo.name + ' - Code Repositories' %}
+
+{% extends "base.njk" %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/code-repositories">Code Repositories</a></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a href="/code-repositories/{{ codeRepo.name }}">{{ codeRepo.name }}</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Workflow Executions</li>
+  </ol>
+</nav>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}">Information</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="/code-repositories/{{ codeRepo.name }}/workflow-executions">Workflow Executions</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/deployments">Deployments</a>
+  </li>
+{% if user.isAdmin %}
+  <li class="nav-item">
+    <a class="nav-link" href="/code-repositories/{{ codeRepo.name }}/settings">Settings</a>
+  </li>
+{% endif %}
+</ul>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Run ID</th>
+      <th>Approved</th>
+      <th>Timestamp</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for workflowExecution in workflowExecutions %}
+    <tr>
+      <td>{{ workflowExecution.workflowRunId }}</td>
+      <td>
+        {% if workflowExecution.approved %}
+          <i class="bi-check" role="img" aria-label="True"></i>
+        {% else %}
+          <span class="visually-hidden">False</span>
+        {% endif %}
+      </td>
+      <td>
+        {{ workflowExecution.createdAt }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock body %}

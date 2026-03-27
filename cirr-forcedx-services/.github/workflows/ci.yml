@@ -1,0 +1,20 @@
+name: CI
+on: [pull_request]
+jobs:
+  lint_and_test:
+    name: Lint and Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Setup Node LTS
+        uses: actions/setup-node@v2
+        with:
+          node-version: 'lts/*'
+      - name: Install dependencies
+        run: npm install
+      - name: Build TypeScript
+        run: npm run build
+      - name: Lint Node.js code
+        run: npm run lint
+      - name: Run Node.js unit tests
+        run: npm test
